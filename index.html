@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cyber Space Adventure - ตะลุยอวกาศไซเบอร์</title>
+    <!-- ฟอนต์ภาษาไทยสไตล์การ์ตูนน่ารักอ่านง่าย Mali & Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Prompt', 'Mali', sans-serif;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-cartoon {
+            font-family: 'Mali', 'Prompt', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 30%, #4c1d95 0%, #1e1042 60%, #0d0624 100%);
+            color: #ffffff;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        /* กรอบหน้าจอเกมแนวตั้งสไตล์มือถือ (Mobile Game Frame) */
+        .game-shell {
+            width: 100%;
+            max-width: 460px;
+            height: 100vh;
+            max-height: 880px;
+            background: linear-gradient(180deg, #120736 0%, #24105c 50%, #16093d 100%);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 0 4px #3b1e8a;
+        }
+
+        @media (min-width: 640px) {
+            .game-shell {
+                height: 94vh;
+                border-radius: 2.25rem;
+            }
+        }
+
+        /* ปุ่มการ์ตูน Glossy 3D สีเหลืองส้ม (เหมือนปุ่ม START / HOME ในภาพ) */
+        .btn-glossy-yellow {
+            background: linear-gradient(180deg, #fde047 0%, #f59e0b 65%, #d97706 100%);
+            border: 3.5px solid #ffffff;
+            box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(0, 0, 0, 0.45), inset 0 3px 4px rgba(255, 255, 255, 0.8);
+            color: #78350f;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+            transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-glossy-yellow:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+        .btn-glossy-yellow:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b45309, 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ปุ่มการ์ตูน Glossy 3D สีฟ้าไซเบอร์ (เหมือนปุ่ม < / > / STORE ในภาพ) */
+        .btn-glossy-blue {
+            background: linear-gradient(180deg, #67e8f9 0%, #0ea5e9 65%, #0284c7 100%);
+            border: 3px solid #e0f2fe;
+            box-shadow: 0 5px 0 #0369a1, 0 8px 16px rgba(0, 0, 0, 0.4), inset 0 3px 4px rgba(255, 255, 255, 0.85);
+            color: #ffffff;
+            text-shadow: 0 1.5px 2px rgba(3, 105, 161, 0.8);
+            transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-glossy-blue:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+        }
+        .btn-glossy-blue:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #0369a1;
+        }
+
+        /* ปุ่มการ์ตูนสีขาวมุก (ปุ่ม Pause / ตัวเลือกคำตอบ) */
+        .btn-glossy-white {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+            border: 3px solid #cbd5e1;
+            box-shadow: 0 5px 0 #64748b, 0 8px 15px rgba(0, 0, 0, 0.35);
+            color: #1e1b4b;
+            transition: all 0.12s ease;
+        }
+        .btn-glossy-white:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: #ffffff;
+        }
+        .btn-glossy-white:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #64748b;
+        }
+
+        /* แคปซูลคะแนนมุมขวาบนสไตล์อวกาศ */
+        .space-pill-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            border: 2.5px solid #bae6fd;
+            box-shadow: 0 4px 0 #0369a1, 0 6px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* การ์ด Pop-up สีชมพูม่วงเรืองแสง (เหมือนหน้าจอ LOW / Game Over ในภาพที่ 4) */
+        .magenta-holo-card {
+            background: linear-gradient(180deg, #f43f5e 0%, #d946ef 55%, #9333ea 100%);
+            border: 3.5px solid #fbcfe8;
+            box-shadow: 0 8px 0 #701a75, 0 20px 45px rgba(217, 70, 239, 0.55);
+        }
+
+        /* การ์ดสว่างอ่านง่ายสำหรับหน้า Boss Quiz */
+        .quiz-light-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+            border: 3.5px solid #38bdf8;
+            box-shadow: 0 8px 0 #0284c7, 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        /* แอนิเมชันลอยตัวน่ารักของหุ่นยนต์อวกาศ */
+        @keyframes floatAstro {
+            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+            50% { transform: translateY(-8px) rotate(1.5deg); }
+        }
+        .animate-astro {
+            animation: floatAstro 2.6s ease-in-out infinite;
+        }
+
+        @keyframes popModal {
+            0% { opacity: 0; transform: scale(0.88) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: popModal 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* แถบโหลดเส้นชัยแบบริ้วลายทแยงสีเหลืองส้ม (เหมือนแถบ 65% ด้านบนภาพที่ 1) */
+        .striped-progress {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                #fde047,
+                #fde047 8px,
+                #f59e0b 8px,
+                #f59e0b 16px
+            );
+        }
+
+        /* การ์ดเลือกโหมดการเล่นในหน้าแรก */
+        .mode-card {
+            transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .mode-card.selected {
+            border-color: #fde047;
+            background: linear-gradient(180deg, #31107a 0%, #1e0a4d 100%);
+            box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.45), 0 8px 18px rgba(0, 0, 0, 0.45);
+            transform: translateY(-2px);
+        }
+        .mode-card.unselected {
+            border-color: rgba(129, 140, 248, 0.35);
+            background: rgba(23, 10, 61, 0.72);
+            opacity: 0.82;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen flex items-center justify-center">
+
+    <!-- กรอบหน้าจอเกมแนวตั้งสไตล์มือถือ (เหมือน 4 หน้าจอในภาพตัวอย่าง) -->
+    <div id="gameShell" class="game-shell flex flex-col justify-between">
+
+        <!-- ================= 1. TOP HUD (เหมือนภาพที่ 2 และ 3) ================= -->
+        <div id="hudBar" class="hidden absolute top-0 left-0 w-full z-20 p-3.5 flex flex-col gap-2 pointer-events-none">
+            <div class="flex items-center justify-between gap-2">
+                <!-- มุมซ้ายบน: ปุ่มเมนูสีเหลือง + หัวใจพลังชีวิต -->
+                <div class="flex items-center gap-2 pointer-events-auto">
+                    <button onclick="togglePause()" class="w-10 h-10 rounded-xl btn-glossy-yellow flex items-center justify-center text-base font-extrabold cursor-pointer" title="เมนู / พักเกม">
+                        ☰
+                    </button>
+                    <div class="bg-[#1e1042]/90 border-2 border-indigo-400/50 px-2.5 py-1 rounded-full flex items-center gap-1 shadow-lg">
+                        <span id="hpDisplay" class="text-sm tracking-wider">❤️❤️❤️</span>
+                    </div>
+                </div>
+
+                <!-- มุมขวาบน: เกราะ 2FA + แคปซูลเหรียญคะแนนสีฟ้า (เหมือนป้าย 1500 ในภาพ) -->
+                <div class="flex items-center gap-1.5 pointer-events-auto">
+                    <div id="shieldBadge" class="hidden items-center gap-1 bg-cyan-400 text-indigo-950 border-2 border-white px-2.5 py-1 rounded-full text-xs font-extrabold shadow animate-bounce">
+                        <span>🛡️ 2FA</span>
+                    </div>
+                    <div class="space-pill-blue px-3 py-1 rounded-full flex items-center gap-1.5 text-white font-extrabold text-xs">
+                        <span>🪙</span>
+                        <span id="scoreDisplay">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แถบระยะทางสู่เส้นชัย 3,000m (สไตล์หลอดเหลืองลายทแยงด้านบนภาพที่ 1) -->
+            <div class="w-full bg-[#130738]/85 border-2 border-indigo-400/40 rounded-full p-1 flex items-center gap-2 shadow-md">
+                <span class="text-[11px] font-extrabold text-cyan-300 pl-2 shrink-0">
+                    🚀 <span id="distanceText">0</span>m
+                </span>
+                <div class="relative flex-1 h-3 bg-indigo-950 rounded-full border border-indigo-400/50 overflow-visible">
+                    <div id="progressFill" class="h-full striped-progress rounded-full transition-all duration-150" style="width: 0%;"></div>
+                    <!-- จุดตรวจบอส 9 จุด (ทุก 300m) -->
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 10%;" title="ด่านบอส 1 (300m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 20%;" title="ด่านบอส 2 (600m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 30%;" title="ด่านบอส 3 (900m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 40%;" title="ด่านบอส 4 (1,200m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 50%;" title="ด่านบอส 5 (1,500m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 60%;" title="ด่านบอส 6 (1,800m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 70%;" title="ด่านบอส 7 (2,100m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 80%;" title="ด่านบอส 8 (2,400m)">👾</span>
+                    <span class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-[9px]" style="left: 90%;" title="ด่านบอส 9 (2,700m)">👾</span>
+                </div>
+                <span class="text-[11px] font-extrabold text-amber-300 pr-2 shrink-0">🏁 3,000m</span>
+            </div>
+        </div>
+
+        <!-- ================= 2. พื้นที่เล่นเกมหลัก (CANVAS) ================= -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- ================= 3. กล่องแจ้งเตือน HOLOGRAM TOAST & ปุ่มควบคุมด้านล่าง ================= -->
+        <div id="bottomControls" class="hidden absolute bottom-0 left-0 w-full z-20 p-3.5 flex flex-col gap-2.5 pointer-events-none">
+            <!-- กล่องข้อความแจ้งเตือนความรู้ระหว่างบิน -->
+            <div id="holoToast" class="opacity-0 translate-y-2 transition-all duration-200 mx-auto max-w-[92%] bg-[#130738]/95 border-2 border-cyan-400 rounded-2xl px-3.5 py-2 flex items-center gap-2.5 shadow-xl">
+                <span id="holoToastIcon" class="text-xl shrink-0">🤖</span>
+                <span id="holoToastText" class="text-xs font-bold text-cyan-100 leading-snug">เก็บไอเทมปลอดภัย!</span>
+            </div>
+
+            <!-- แถวปุ่มควบคุม ซ้าย / พัก / ขวา (เหมือนภาพที่ 2 และ 3) -->
+            <div class="grid grid-cols-3 gap-3 pointer-events-auto">
+                <button id="btnLeft" class="btn-glossy-blue py-3.5 rounded-2xl font-cartoon font-extrabold text-2xl flex items-center justify-center cursor-pointer" aria-label="ไปเลนซ้าย">
+                    ◀
+                </button>
+                <button onclick="togglePause()" class="btn-glossy-white py-3.5 rounded-2xl font-cartoon font-extrabold text-xl flex items-center justify-center cursor-pointer" aria-label="พักเกม">
+                    ⏸
+                </button>
+                <button id="btnRight" class="btn-glossy-blue py-3.5 rounded-2xl font-cartoon font-extrabold text-2xl flex items-center justify-center cursor-pointer" aria-label="ไปเลนขวา">
+                    ▶
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= 4. หน้าจอเริ่มต้น (START SCREEN) ================= -->
+        <div id="startScreen" class="absolute inset-0 z-30 flex flex-col justify-between p-4 sm:p-5 bg-gradient-to-b from-[#120736]/90 via-[#210f59]/85 to-[#120736]/95 overflow-y-auto">
+            <!-- ส่วนหัว: แถบโหลดตกแต่ง + ปุ่มเปิด/ปิดเสียง -->
+            <div class="flex items-center justify-between gap-2 shrink-0">
+                <div class="flex-1 bg-[#130738] border-2 border-indigo-400/50 rounded-full p-1 flex items-center gap-2">
+                    <div class="h-3 striped-progress rounded-full" style="width: 100%;"></div>
+                    <span class="text-[10px] font-extrabold text-amber-300 pr-2 shrink-0">READY</span>
+                </div>
+                <button id="startSoundBtn" onclick="toggleSound()" class="w-10 h-10 rounded-xl btn-glossy-blue flex items-center justify-center text-base font-extrabold cursor-pointer" title="เปิด/ปิดเสียง">
+                    🔊
+                </button>
+            </div>
+
+            <!-- โลโก้เกม & มาสคอตหุ่นยนต์อวกาศ -->
+            <div class="flex flex-col items-center text-center my-1">
+                <div class="px-3 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300 text-cyan-200 font-extrabold text-[11px] mb-1">
+                    ✨ สื่อการเรียนรู้ความปลอดภัยทางไซเบอร์และมารยาทออนไลน์
+                </div>
+                <h1 class="font-cartoon text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-cyan-200 via-sky-400 to-indigo-300 drop-shadow-[0_3px_0_#1e1b4b] leading-tight">
+                    CYBER SPACE
+                </h1>
+                <h2 class="font-cartoon text-xl sm:text-2xl font-extrabold text-amber-300 drop-shadow-[0_2px_0_#78350f] -mt-1">
+                    ADVENTURE
+                </h2>
+
+                <!-- หุ่นยนต์นักบินอวกาศถือจอยเกม SVG (เหมือนภาพที่ 1) -->
+                <div class="animate-astro my-1">
+                    <svg width="118" height="118" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="70" cy="128" rx="32" ry="7" fill="#09031c" fill-opacity="0.55"/>
+                        <!-- หูแมวไซเบอร์ -->
+                        <path d="M36 42L28 18L52 32Z" fill="#38bdf8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M104 42L112 18L88 32Z" fill="#38bdf8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                        <!-- ลำตัวและขา -->
+                        <rect x="46" y="76" width="48" height="40" rx="20" fill="#f8fafc" stroke="#bae6fd" stroke-width="3"/>
+                        <rect x="48" y="108" width="16" height="16" rx="8" fill="#e2e8f0" stroke="#bae6fd" stroke-width="2.5"/>
+                        <rect x="76" y="108" width="16" height="16" rx="8" fill="#e2e8f0" stroke="#bae6fd" stroke-width="2.5"/>
+                        <!-- หมวกนักบินอวกาศ -->
+                        <rect x="30" y="26" width="80" height="58" rx="28" fill="#ffffff" stroke="#bae6fd" stroke-width="3.5"/>
+                        <!-- หน้าจอ Visor -->
+                        <rect x="39" y="36" width="62" height="38" rx="18" fill="#0f172a"/>
+                        <!-- ดวงตาน่ารัก -->
+                        <circle cx="56" cy="54" r="6" fill="#38bdf8"/>
+                        <circle cx="84" cy="54" r="6" fill="#38bdf8"/>
+                        <circle cx="58" cy="52" r="2" fill="#ffffff"/>
+                        <circle cx="86" cy="52" r="2" fill="#ffffff"/>
+                        <!-- จอยเกมสีชมพู-ฟ้า -->
+                        <rect x="48" y="84" width="44" height="22" rx="11" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5"/>
+                        <circle cx="58" cy="95" r="4" fill="#fde047"/>
+                        <circle cx="82" cy="93" r="2.5" fill="#38bdf8"/>
+                        <circle cx="86" cy="97" r="2.5" fill="#4ade80"/>
+                        <!-- แขนจับจอย -->
+                        <ellipse cx="42" cy="92" rx="10" ry="7" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5"/>
+                        <ellipse cx="98" cy="92" rx="10" ry="7" fill="#ffffff" stroke="#bae6fd" stroke-width="2.5"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ช่องกรอกชื่อนักเรียน + เลือกโหมดการเรียน 2 ชั่วโมง -->
+            <div class="w-full space-y-2.5">
+                <div class="bg-[#1b0b4a]/90 border-2 border-cyan-400/60 rounded-2xl p-2.5 shadow-lg">
+                    <label for="playerNameInput" class="block text-[11px] sm:text-xs font-extrabold text-cyan-200 mb-1">
+                        👩‍🚀 ชื่อ-นามสกุล และชั้น/เลขที่ (สำหรับเกียรติบัตรส่งครู)
+                    </label>
+                    <input type="text" id="playerNameInput" maxlength="42" placeholder="เช่น ด.ช.ต้นกล้า ไซเบอร์ ป.5/2 เลขที่ 9"
+                        class="w-full px-3 py-2 rounded-xl bg-white text-indigo-950 placeholder-slate-400 font-bold text-xs sm:text-sm border-2 border-cyan-300 focus:outline-none focus:ring-2 focus:ring-amber-300">
+                    <p id="nameErrorMsg" class="hidden text-amber-300 font-extrabold text-[11px] mt-1">
+                        ⚠️ กรุณากรอกชื่อนักบินอวกาศก่อนออกเดินทางครับ!
+                    </p>
+                </div>
+
+                <!-- เลือกโหมดการเล่น (ชั่วโมงที่ 1 vs ชั่วโมงที่ 2) -->
+                <div>
+                    <div class="text-[11px] font-extrabold text-amber-300 mb-1 flex items-center justify-between">
+                        <span>🎮 เลือกภารกิจ (สำหรับสอน 2 ชั่วโมง)</span>
+                        <span id="selectedModeTag" class="text-cyan-300">โหมด 1: บินหลบภัย</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <!-- โหมด 1: การใช้ IT อย่างปลอดภัย -->
+                        <button type="button" id="modeBtn1" onclick="selectGameMode(1)" class="mode-card selected border-2 rounded-2xl p-2.5 text-left cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xl">🛡️</span>
+                                <span class="px-1.5 py-0.5 rounded-full bg-cyan-400 text-indigo-950 text-[9px] font-extrabold">ชั่วโมงที่ 1</span>
+                            </div>
+                            <div class="font-cartoon text-xs sm:text-sm font-extrabold text-white leading-tight">
+                                ใช้อย่างปลอดภัย
+                            </div>
+                            <div class="text-[10px] text-cyan-200 leading-tight mt-0.5">
+                                บินหลบภัย + บอส 9 ข้อ
+                            </div>
+                        </button>
+
+                        <!-- โหมด 2: การใช้ IT อย่างมีมารยาท -->
+                        <button type="button" id="modeBtn2" onclick="selectGameMode(2)" class="mode-card unselected border-2 rounded-2xl p-2.5 text-left cursor-pointer">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xl">🤝</span>
+                                <span class="px-1.5 py-0.5 rounded-full bg-pink-400 text-indigo-950 text-[9px] font-extrabold">ชั่วโมงที่ 2</span>
+                            </div>
+                            <div class="font-cartoon text-xs sm:text-sm font-extrabold text-white leading-tight">
+                                ใช้อย่างมีมารยาท
+                            </div>
+                            <div class="text-[10px] text-pink-200 leading-tight mt-0.5">
+                                โซเชียลจำลอง 8 คดี
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- คำอธิบายย่อตามโหมดที่เลือก -->
+                <div id="mode1GuideBox" class="bg-[#130738]/90 border border-indigo-400/40 rounded-2xl p-2.5 text-[11px] text-indigo-100">
+                    <div class="flex items-center justify-around font-bold">
+                        <span class="text-emerald-300">✅ เก็บ: รหัสแกร่ง / 2FA / OTP</span>
+                        <span class="text-rose-300">❌ หลบ: ไวรัส / ลิงก์ปลอม</span>
+                    </div>
+                </div>
+                <div id="mode2GuideBox" class="hidden bg-[#130738]/90 border border-pink-400/40 rounded-2xl p-2.5 text-[11px] text-pink-100 text-center font-bold">
+                    📱 สวมบทบาทเล่นโซเชียลและแชทจำลอง 8 สถานการณ์จริง ฝึกตัดสินใจอย่างมีมารยาท!
+                </div>
+
+                <!-- ปุ่ม START สีเหลืองส้ม Glossy 3D -->
+                <button onclick="startGame()" class="btn-glossy-yellow w-full py-3 rounded-2xl font-cartoon font-extrabold text-xl tracking-wide cursor-pointer">
+                    START 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= โหมดที่ 2: นักสืบแชทไซเบอร์ (CYBER CHAT DETECTIVE - SOCIAL PHONE UI) ================= -->
+        <div id="detectiveScreen" class="hidden absolute inset-0 z-30 flex flex-col justify-between p-3 sm:p-4 bg-gradient-to-b from-[#120736] via-[#210f59] to-[#120736] overflow-y-auto">
+            <!-- แถบสถานะเกมด้านบน -->
+            <div class="space-y-1.5 shrink-0">
+                <div class="flex items-center justify-between gap-2">
+                    <button onclick="returnToHome()" class="w-9 h-9 rounded-xl btn-glossy-yellow flex items-center justify-center text-sm font-extrabold cursor-pointer" title="กลับหน้าแรก">
+                        🏠
+                    </button>
+                    <div class="bg-[#1e1042] border-2 border-indigo-400/50 px-2.5 py-1 rounded-full flex items-center gap-1">
+                        <span id="detectiveHpDisplay" class="text-sm">❤️❤️❤️</span>
+                    </div>
+                    <div class="space-pill-blue px-3 py-1 rounded-full flex items-center gap-1.5 text-white font-extrabold text-xs">
+                        <span>🪙</span>
+                        <span id="detectiveScoreDisplay">0</span>
+                    </div>
+                </div>
+
+                <!-- แถบความคืบหน้า 8 คดี -->
+                <div class="w-full bg-[#130738] border-2 border-indigo-400/40 rounded-full p-1 flex items-center gap-2">
+                    <span class="text-[11px] font-extrabold text-pink-300 pl-2 shrink-0">
+                        📱 คดีที่ <span id="caseStepText">1</span>/8
+                    </span>
+                    <div class="flex-1 h-2 bg-indigo-950 rounded-full overflow-hidden border border-indigo-400/40">
+                        <div id="detectiveProgressFill" class="h-full striped-progress rounded-full transition-all duration-300" style="width: 12.5%;"></div>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-amber-300 pr-2 shrink-0">8 คดี</span>
+                </div>
+            </div>
+
+            <!-- กรอบสมาร์ตโฟนจำลองกำลังเล่นโซเชียลมีเดีย (Realistic Smartphone Mockup) -->
+            <div class="my-1.5 bg-slate-900 p-2 rounded-[2.1rem] border-[3px] border-cyan-400/80 shadow-[0_12px_30px_rgba(0,0,0,0.65)] flex flex-col flex-1 justify-between">
+                <div class="bg-white text-indigo-950 rounded-[1.6rem] overflow-hidden flex flex-col h-full justify-between">
+                    
+                    <!-- 1. แถบสถานะบนสุดของมือถือ (Status Bar: เวลา, กล้องหน้า, Wi-Fi, แบตเตอรี่) -->
+                    <div>
+                        <div class="bg-slate-900 text-white px-4 py-1 flex items-center justify-between text-[10px] font-bold">
+                            <span id="phoneClockText">09:41</span>
+                            <!-- รอยบากกล้องหน้ามือถือ (Dynamic Island) -->
+                            <div class="w-16 h-3.5 bg-black rounded-full flex items-center justify-end px-1.5 border border-slate-700">
+                                <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                            </div>
+                            <div class="flex items-center gap-1 text-[9px]">
+                                <span>5G</span>
+                                <span>📶</span>
+                                <span>🔋100%</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. แถบนำทางแอปโซเชียล/แชท (App Top Bar) -->
+                        <div id="caseAppHeader" class="bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-600 text-white px-3.5 py-2 flex items-center justify-between shadow-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm opacity-90">❮</span>
+                                <div class="relative">
+                                    <span id="caseAvatar" class="w-8 h-8 rounded-full bg-white text-indigo-950 flex items-center justify-center text-base shadow">💬</span>
+                                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-indigo-600 rounded-full"></span>
+                                </div>
+                                <div>
+                                    <div id="caseSenderName" class="text-xs font-extrabold leading-tight flex items-center gap-1">
+                                        <span>CyberGram</span>
+                                    </div>
+                                    <div id="caseCategoryTag" class="text-[9px] text-cyan-100 font-medium">กำลังใช้งาน • ออนไลน์</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs opacity-90">
+                                <span>📞</span>
+                                <span>📹</span>
+                                <span>⋮</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. หน้าจอฟีดโซเชียล / ห้องแชทจำลอง (Scrollable Feed / Chat Area) -->
+                    <div id="caseMessageBody" class="p-3 bg-[#eef2f6] space-y-2 text-xs overflow-y-auto flex-1">
+                        <!-- เติมโพสต์โซเชียลหรือแชทจำลองด้วย JS -->
+                    </div>
+
+                    <!-- 4. แผงเลือกการตอบสนอง (เหมือนแป้นพิมพ์/ปุ่มตอบกลับด่วนบนมือถือ) -->
+                    <div class="p-3 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+                        <!-- แถบกล่องคำถามจำลอง (แสดงข้อความเต็มอ่านง่าย ไม่ตัดคำ) -->
+                        <div class="flex items-start gap-2 bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 mb-2 text-xs">
+                            <span class="text-base shrink-0 mt-0.5">❓</span>
+                            <span id="casePromptText" class="font-extrabold text-indigo-950 leading-snug flex-1">คุณจะตอบกลับหรือจัดการอย่างไร?</span>
+                            <span class="text-sky-600 font-extrabold shrink-0 mt-0.5">เลือกคำตอบ</span>
+                        </div>
+
+                        <div id="caseChoicesContainer" class="space-y-1.5">
+                            <!-- ตัวเลือก 3 ข้อ -->
+                        </div>
+
+                        <!-- กล่องเฉลยและสรุปบทเรียนของคดี -->
+                        <div id="caseFeedbackBox" class="hidden mt-2.5 p-2.5 rounded-2xl border-2">
+                            <div id="caseFeedbackTitle" class="font-cartoon font-extrabold text-xs mb-0.5">ผลการสืบสวน</div>
+                            <p id="caseFeedbackExplain" class="text-[11px] text-slate-800 leading-snug mb-2"></p>
+                            <button onclick="nextDetectiveCase()" id="nextCaseBtn" class="btn-glossy-yellow w-full py-2 rounded-xl font-cartoon font-extrabold text-sm cursor-pointer">
+                                🔍 คดีถัดไป
+                            </button>
+                        </div>
+
+                        <!-- แถบ Home Indicator ด้านล่างจอมือถือ -->
+                        <div class="w-24 h-1 bg-slate-300 rounded-full mx-auto mt-2"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 5. หน้าจอพักเกม (PAUSE OVERLAY) ================= -->
+        <div id="pauseModal" class="hidden absolute inset-0 z-40 bg-[#0d0624]/85 backdrop-blur-sm flex items-center justify-center p-5">
+            <div class="modal-pop w-full max-w-xs quiz-light-card rounded-3xl p-5 text-indigo-950 text-center space-y-3">
+                <div class="text-4xl">⏸️</div>
+                <h3 class="font-cartoon text-2xl font-extrabold text-indigo-950">พักภารกิจชั่วคราว</h3>
+                <p class="text-xs text-slate-600 font-medium">เลือกคำสั่งที่ต้องการด้านล่างได้เลยครับ</p>
+                <div class="space-y-2.5 pt-1">
+                    <button onclick="togglePause()" class="btn-glossy-yellow w-full py-3 rounded-2xl font-cartoon font-extrabold text-lg cursor-pointer">
+                        ▶️ เล่นต่อ (RESUME)
+                    </button>
+                    <button onclick="resetAndPlayAgain()" class="btn-glossy-blue w-full py-2.5 rounded-2xl font-cartoon font-extrabold text-base cursor-pointer">
+                        🔄 เริ่มด่านนี้ใหม่
+                    </button>
+                    <button onclick="returnToHome()" class="btn-glossy-white w-full py-2.5 rounded-2xl font-cartoon font-extrabold text-sm cursor-pointer">
+                        🏠 กลับหน้าเลือกโหมด
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 6. หน้าจอด่านบอสตอบคำถาม (BOSS QUIZ MODAL) ================= -->
+        <div id="bossModal" class="hidden absolute inset-0 z-40 bg-[#0d0624]/85 backdrop-blur-sm flex items-center justify-center p-3.5 overflow-y-auto">
+            <div class="modal-pop w-full quiz-light-card rounded-3xl p-4 sm:p-5 text-indigo-950 my-auto">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span id="bossCheckpointBadge" class="px-3 py-1 rounded-full bg-rose-500 text-white font-extrabold text-xs">
+                        👾 ด่านบอสข้อที่ 1/9
+                    </span>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-[11px]">
+                        ตอบถูก +100 แต้ม
+                    </span>
+                </div>
+
+                <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3 mb-3">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-2xl">👾</span>
+                        <span class="font-cartoon font-extrabold text-rose-600 text-xs sm:text-sm">ไวรัสจอมป่วนท้าดวลความรู้!</span>
+                    </div>
+                    <p id="bossQuestionText" class="font-extrabold text-indigo-950 text-sm sm:text-base leading-snug">
+                        คำถามจะปรากฏที่นี่...
+                    </p>
+                </div>
+
+                <div id="bossOptionsContainer" class="space-y-2">
+                    <!-- ตัวเลือก A B C D -->
+                </div>
+
+                <!-- กล่องเฉลยคำตอบ -->
+                <div id="bossFeedbackBox" class="hidden mt-3 p-3 rounded-2xl border-2">
+                    <div id="bossFeedbackTitle" class="font-cartoon font-extrabold text-sm mb-1">ผลลัพธ์</div>
+                    <p id="bossFeedbackReason" class="text-xs text-slate-800 leading-relaxed mb-2.5"></p>
+                    <button onclick="resumeAfterBoss()" class="btn-glossy-yellow w-full py-2.5 rounded-2xl font-cartoon font-extrabold text-base cursor-pointer">
+                        🚀 บินลุยต่อ!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 7. หน้าจอสรุปผล & เกียรติบัตร (END SCREEN - สไตล์ภาพที่ 4) ================= -->
+        <div id="endModal" class="hidden absolute inset-0 z-40 bg-gradient-to-b from-[#120736] via-[#210f59] to-[#120736] flex flex-col justify-between p-4 overflow-y-auto">
+            <!-- แถบคะแนนรวมด้านบน -->
+            <div class="flex items-center justify-between">
+                <span id="endStatusChip" class="px-3 py-1 rounded-full bg-emerald-400 text-indigo-950 font-extrabold text-xs">
+                    🏁 MISSION COMPLETE
+                </span>
+                <div class="space-pill-blue px-3.5 py-1 rounded-full flex items-center gap-1.5 text-white font-extrabold text-sm">
+                    <span>🪙</span>
+                    <span id="topEndScore">0</span>
+                </div>
+            </div>
+
+            <!-- มาสคอตหุ่นยนต์โชว์หน้าจอ WIN! / LOW (เหมือนภาพที่ 4) -->
+            <div class="flex flex-col items-center my-1">
+                <svg width="110" height="96" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M36 36L28 12L52 26Z" fill="#38bdf8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M104 36L112 12L88 26Z" fill="#38bdf8" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                    <rect x="28" y="20" width="84" height="62" rx="30" fill="#ffffff" stroke="#bae6fd" stroke-width="3.5"/>
+                    <rect x="37" y="30" width="66" height="42" rx="20" fill="#0f172a"/>
+                    <text id="visorStatusText" x="70" y="57" text-anchor="middle" fill="#34d399" font-family="Mali, Prompt, sans-serif" font-weight="800" font-size="22">WIN!</text>
+                    <ellipse cx="32" cy="95" rx="14" ry="8" transform="rotate(-25 32 95)" fill="#f8fafc" stroke="#bae6fd" stroke-width="2.5"/>
+                    <ellipse cx="108" cy="95" rx="14" ry="8" transform="rotate(25 108 95)" fill="#f8fafc" stroke="#bae6fd" stroke-width="2.5"/>
+                    <rect x="46" y="82" width="48" height="32" rx="16" fill="#f8fafc" stroke="#bae6fd" stroke-width="3"/>
+                </svg>
+                <div id="starRatingBox" class="text-2xl tracking-widest -mt-1">⭐⭐⭐</div>
+                <h2 id="endMainTitle" class="font-cartoon text-base sm:text-lg font-extrabold text-white text-center leading-tight mt-0.5">
+                    เย้! พิชิตเส้นชัยสำเร็จ!
+                </h2>
+            </div>
+
+            <!-- การ์ดเกียรติบัตรสีชมพูม่วงเรืองแสง (เหมือนกล่องสีชมพูในภาพที่ 4) -->
+            <div class="magenta-holo-card rounded-3xl p-3.5 text-white space-y-2.5">
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-2.5 text-center border border-white/30">
+                    <div class="text-[10px] font-bold text-pink-100 uppercase tracking-wider">ใบรับรองพลเมืองดิจิทัล</div>
+                    <div id="summaryPlayerName" class="font-cartoon text-base sm:text-lg font-extrabold text-amber-200 truncate">
+                        ชื่อนักเรียน
+                    </div>
+                    <div class="mt-1 inline-flex items-center gap-1.5 bg-indigo-950/70 px-3 py-1 rounded-full border border-pink-200/50">
+                        <span id="badgeIcon" class="text-base">👑</span>
+                        <span id="badgeTitle" class="text-xs font-extrabold text-cyan-200">สุดยอดนักบินไซเบอร์</span>
+                    </div>
+                </div>
+
+                <!-- ตารางสถิติ 3 ช่อง -->
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-indigo-950/60 rounded-xl p-2 border border-white/20">
+                        <div class="text-[10px] text-pink-200">ภารกิจ</div>
+                        <div id="finalDistanceDisplay" class="font-extrabold text-xs sm:text-sm text-white">3000m</div>
+                    </div>
+                    <div class="bg-indigo-950/60 rounded-xl p-2 border border-white/20">
+                        <div class="text-[10px] text-pink-200">คะแนนรวม</div>
+                        <div id="finalScoreDisplay" class="font-extrabold text-xs sm:text-sm text-amber-300">0</div>
+                    </div>
+                    <div class="bg-indigo-950/60 rounded-xl p-2 border border-white/20">
+                        <div class="text-[10px] text-pink-200">ตอบถูก</div>
+                        <div id="finalQuizDisplay" class="font-extrabold text-xs sm:text-sm text-emerald-300">9/9 ข้อ</div>
+                    </div>
+                </div>
+
+                <!-- สรุปความรู้สั้นๆ 2 ข้อ (อัปเดตตามโหมดที่เล่น) -->
+                <div id="endTakeawayBox" class="bg-white text-indigo-950 rounded-2xl p-2.5 text-[11px] space-y-1">
+                    <div class="font-extrabold text-indigo-900">📌 สรุปหัวใจสำคัญวันนี้:</div>
+                    <div>1. ตั้งรหัสผ่านให้คาดเดายาก เปิด <b>2FA</b> และไม่บอกรหัส OTP แก่ผู้อื่น</div>
+                    <div>2. <b>เช็กก่อนแชร์</b> ไม่กลั่นแกล้งผู้อื่น และให้เครดิตเจ้าของผลงานเสมอ</div>
+                </div>
+            </div>
+
+            <!-- ปุ่มคู่ด้านล่าง HOME (เหลือง) & REPLAY (ฟ้า) เหมือนภาพที่ 4 -->
+            <div class="grid grid-cols-2 gap-3 mt-2.5">
+                <button onclick="returnToHome()" class="btn-glossy-yellow py-3 rounded-2xl font-cartoon font-extrabold text-base sm:text-lg cursor-pointer">
+                    HOME 🏠
+                </button>
+                <button onclick="resetAndPlayAgain()" class="btn-glossy-blue py-3 rounded-2xl font-cartoon font-extrabold text-base sm:text-lg cursor-pointer">
+                    REPLAY 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. ระบบเสียงสังเคราะห์ Web Audio API (ไม่ต้องพึ่งไฟล์เสียงภายนอก)
+         * ============================================================================
+         */
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = soundEnabled ? '🔊' : '🔇';
+            const startBtn = document.getElementById('startSoundBtn');
+            if (startBtn) startBtn.textContent = icon;
+        }
+        function selectGameMode(modeNum) {
+            selectedMode = modeNum;
+            const btn1 = document.getElementById('modeBtn1');
+            const btn2 = document.getElementById('modeBtn2');
+            const tag = document.getElementById('selectedModeTag');
+            const guide1 = document.getElementById('mode1GuideBox');
+            const guide2 = document.getElementById('mode2GuideBox');
+
+            if (modeNum === 1) {
+                btn1.classList.add('selected');
+                btn1.classList.remove('unselected');
+                btn2.classList.add('unselected');
+                btn2.classList.remove('selected');
+                tag.textContent = 'ชั่วโมงที่ 1: ใช้อย่างปลอดภัย';
+                guide1.classList.remove('hidden');
+                guide2.classList.add('hidden');
+            } else {
+                btn2.classList.add('selected');
+                btn2.classList.remove('unselected');
+                btn1.classList.add('unselected');
+                btn1.classList.remove('selected');
+                tag.textContent = 'ชั่วโมงที่ 2: ใช้อย่างมีมารยาท';
+                guide2.classList.remove('hidden');
+                guide1.classList.add('hidden');
+            }
+            playSound('move');
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'move') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(380, now);
+                    osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'collect') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.setValueAtTime(880, now + 0.08);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'shield') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.exponentialRampToValueAtTime(920, now + 0.18);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'hit') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(165, now);
+                    osc.frequency.exponentialRampToValueAtTime(55, now + 0.25);
+                    gain.gain.setValueAtTime(0.22, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'bossAlert') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.setValueAtTime(190, now + 0.14);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'victory') {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'triangle';
+                        const startT = now + idx * 0.12;
+                        const dur = idx === notes.length - 1 ? 0.5 : 0.15;
+                        osc.frequency.setValueAtTime(freq, startT);
+                        gain.gain.setValueAtTime(0.2, startT);
+                        gain.gain.exponentialRampToValueAtTime(0.01, startT + dur);
+                        osc.start(startT);
+                        osc.stop(startT + dur);
+                    });
+                }
+            } catch (e) {
+                console.warn('Audio error:', e);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 2. คลังคำถาม Boss Quiz (โหมดที่ 1: การใช้เทคโนโลยีสารสนเทศอย่างปลอดภัย 100%)
+         * ============================================================================
+         */
+        const quizBank = [
+            {
+                question: "ข้อใดคือการตั้งรหัสผ่าน (Password) ที่ปลอดภัยและแข็งแกร่งมากที่สุด?",
+                options: [
+                    "วันเดือนปีเกิดของตัวเอง เช่น 14022556",
+                    "ผสมตัวพิมพ์ใหญ่ เล็ก ตัวเลข และสัญลักษณ์ เช่น Safe@Net99",
+                    "ใช้คำว่า 12345678 หรือ password เพื่อจะได้จำง่าย",
+                    "ใช้ชื่อเล่นตัวเองตามด้วยเลขห้องเรียน"
+                ],
+                correctIndex: 1,
+                reason: "รหัสผ่านที่ดีควรยาวอย่างน้อย 8-12 ตัวอักษร และผสมทั้งตัวพิมพ์ใหญ่ พิมพ์เล็ก ตัวเลข และสัญลักษณ์พิเศษ เพื่อป้องกันการคาดเดาจากแฮกเกอร์"
+            },
+            {
+                question: "การเปิดใช้งาน 'ยืนยันตัวตน 2 ชั้น (2FA)' ช่วยป้องกันบัญชีของเราได้อย่างไร?",
+                options: [
+                    "ทำให้คอมพิวเตอร์ทำงานเร็วขึ้น 2 เท่า",
+                    "ช่วยลบรูปภาพเก่าๆ ในเครื่องให้อัตโนมัติ",
+                    "แม้แฮกเกอร์รู้รหัสผ่าน ก็ยังเข้าไม่ได้เพราะต้องใช้รหัส OTP ยืนยันอีกชั้น",
+                    "ทำให้ไม่ต้องตั้งรหัสผ่านอีกต่อไป"
+                ],
+                correctIndex: 2,
+                reason: "การยืนยันตัวตน 2 ชั้น (Two-Factor Authentication) ช่วยเพิ่มเกราะป้องกันอีกชั้นด้วยรหัส OTP หรือแอปยืนยันตัวตน ทำให้บัญชีปลอดภัยยิ่งขึ้น"
+            },
+            {
+                question: "เมื่อได้รับข้อความ SMS หรือแชทจากคนแปลกหน้าพร้อมลิงก์ 'คุณได้รับรางวัลใหญ่ กดรับเลย!' ควรทำอย่างไร?",
+                options: [
+                    "รีบกดลิงก์ทันทีเพราะกลัวหมดเขต",
+                    "ส่งต่อลิงก์ให้เพื่อนในกลุ่มช่วยกันกด",
+                    "ไม่กดลิงก์ ลบข้อความทิ้ง และบล็อกผู้ส่งทันที",
+                    "กรอกเลขบัตรประชาชนเพื่อยืนยันรับรางวัล"
+                ],
+                correctIndex: 2,
+                reason: "ลิงก์หลอกแจกรางวัลเป็นกลลวงฟิชชิง (Phishing) เพื่อขโมยข้อมูลส่วนตัวและเงินในบัญชี ห้ามกดและห้ามส่งต่อเด็ดขาด"
+            },
+            {
+                question: "หากมีคนทักแชทมาขอ 'รหัส OTP 6 หลัก' ที่ส่งเข้ามือถือของเรา ควรทำอย่างไร?",
+                options: [
+                    "รีบบอกรหัสทันทีเพราะเขาอาจกดเบอร์ผิด",
+                    "ห้ามบอกรหัส OTP แก่ใครเด็ดขาด เพราะเป็นรหัสยืนยันตัวตนส่วนตัว",
+                    "แคปหน้าจอข้อความ OTP ส่งไปให้ในแชท",
+                    "บอกเฉพาะคนที่อ้างว่าเป็นเพื่อนสนิท"
+                ],
+                correctIndex: 1,
+                reason: "รหัส OTP เปรียบเสมือนกุญแจเข้าบัญชีส่วนตัว ห้ามบอกหรือส่งต่อให้ใครเด็ดขาด แม้จะอ้างว่าเป็นเพื่อนหรือเจ้าหน้าที่ก็ตาม"
+            },
+            {
+                question: "ข้อมูลส่วนตัวใดบ้างที่ 'ไม่ควร' โพสต์เปิดเผยเป็นสาธารณะบนโซเชียลมีเดีย?",
+                options: [
+                    "ภาพวาดการ์ตูนที่เราวาดเอง",
+                    "เลขบัตรประชาชน ที่อยู่บ้าน เบอร์โทรศัพท์ และรหัสผ่าน",
+                    "รีวิวหนังสือเล่มโปรดที่เพิ่งอ่านจบ",
+                    "ภาพถ่ายท้องฟ้าและก้อนเมฆหน้าบ้าน"
+                ],
+                correctIndex: 1,
+                reason: "เลขบัตรประชาชน ที่อยู่ และเบอร์โทร เป็นข้อมูลส่วนบุคคลที่มิจฉาชีพสามารถนำไปสวมรอยทำธุรกรรมผิดกฎหมายได้"
+            },
+            {
+                question: "หลังใช้งานคอมพิวเตอร์สาธารณะที่โรงเรียนเสร็จแล้ว สิ่งสำคัญที่สุดที่ต้องทำคืออะไร?",
+                options: [
+                    "กดบันทึก 'จดจำรหัสผ่าน' ไว้ในเบราว์เซอร์",
+                    "ปิดหน้าจอทันทีโดยไม่ต้องออกจากระบบ",
+                    "กดออกจากระบบ (Log out) ทุกบัญชีและลบประวัติการใช้งาน",
+                    "เปิดบัญชีโซเชียลทิ้งไว้ให้เพื่อนคนต่อไปเล่นต่อ"
+                ],
+                correctIndex: 2,
+                reason: "การออกจากระบบ (Log out) ทุกครั้งหลังใช้เครื่องสาธารณะ จะช่วยป้องกันไม่ให้ผู้อื่นแอบเข้าถึงบัญชีส่วนตัวของเราได้"
+            },
+            {
+                question: "เมื่อเพื่อนใหม่ที่รู้จักในเกมออนไลน์ทักมาขอชื่อโรงเรียน ที่อยู่บ้าน และรูปชุดนักเรียน ควรทำอย่างไร?",
+                options: [
+                    "ส่งรูปบัตรนักเรียนให้ดูเพื่อยืนยันตัวตน",
+                    "บอกที่อยู่บ้านไปเผื่อจะได้นัดเจอกัน",
+                    "ปฏิเสธทันที ไม่เปิดเผยข้อมูลส่วนตัวและรูปภาพให้คนแปลกหน้า",
+                    "บอกรหัสผ่านเข้าเกมให้เพื่อนช่วยเล่น"
+                ],
+                correctIndex: 2,
+                reason: "คนแปลกหน้าบนโลกออนไลน์อาจแฝงตัวมาหลอกลวง ห้ามเปิดเผยที่อยู่ ชื่อโรงเรียน หรือส่งรูปส่วนตัวให้คนที่ไม่รู้จักในชีวิตจริง"
+            },
+            {
+                question: "การเชื่อมต่อ Wi-Fi สาธารณะฟรีตามห้างสรรพสินค้าหรือร้านกาแฟ ควรระมัดระวังเรื่องใดมากที่สุด?",
+                options: [
+                    "ไม่ควรทำธุรกรรมการเงินหรือกรอกรหัสผ่านสำคัญผ่าน Wi-Fi สาธารณะที่ไม่ปลอดภัย",
+                    "ใช้ค้นหาข้อมูลการบ้านหรือดูวิดีโอทั่วไปไม่ได้เลย",
+                    "ต้องเปิดบลูทูธและแชร์ไฟล์สาธารณะทิ้งไว้ตลอดเวลา",
+                    "ต้องกดติดตั้งแอปพลิเคชันที่เด้งขึ้นมาให้ครบทุกตัว"
+                ],
+                correctIndex: 0,
+                reason: "เครือข่าย Wi-Fi สาธารณะที่ไม่มีการเข้ารหัสอาจถูกแฮกเกอร์ดักจับข้อมูลได้ จึงควรหลีกเลี่ยงการกรอกรหัสผ่านหรือทำธุรกรรมการเงิน"
+            },
+            {
+                question: "ข้อใดคือวิธีป้องกันเครื่องคอมพิวเตอร์และสมาร์ตโฟนให้ปลอดภัยจากไวรัสและมัลแวร์?",
+                options: [
+                    "ดาวน์โหลดโปรแกรมเถื่อนจากเว็บไซต์ที่ไม่น่าเชื่อถือ",
+                    "อัปเดตระบบปฏิบัติการและแอปพลิเคชันให้เป็นเวอร์ชันล่าสุดสม่ำเสมอ",
+                    "ปิดโปรแกรมป้องกันไวรัสทั้งหมดเพื่อให้เครื่องเร็วขึ้น",
+                    "กดอนุญาต (Allow) ทุกหน้าต่างป๊อปอัปที่เด้งขึ้นมา"
+                ],
+                correctIndex: 1,
+                reason: "การอัปเดตซอฟต์แวร์อย่างสม่ำเสมอจะช่วยปิดช่องโหว่ความปลอดภัย ทำให้ไวรัสและมัลแวร์โจมตีเครื่องได้ยากขึ้น"
+            }
+        ];
+
+        let availableQuizIndices = [];
+        function getNextQuiz() {
+            if (availableQuizIndices.length === 0) {
+                availableQuizIndices = quizBank.map((_, i) => i);
+            }
+            const randPos = Math.floor(Math.random() * availableQuizIndices.length);
+            const quizIdx = availableQuizIndices.splice(randPos, 1)[0];
+            return quizBank[quizIdx];
+        }
+
+        /**
+         * ============================================================================
+         * 3. การตั้งค่าตัวแปรหลักของเกมทั้ง 2 โหมด
+         * ============================================================================
+         */
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const GOAL_DISTANCE = 3000;
+        const CHECKPOINTS = [
+            { dist: 300, triggered: false, title: 'ด่านบอสข้อที่ 1/9 (300m)' },
+            { dist: 600, triggered: false, title: 'ด่านบอสข้อที่ 2/9 (600m)' },
+            { dist: 900, triggered: false, title: 'ด่านบอสข้อที่ 3/9 (900m)' },
+            { dist: 1200, triggered: false, title: 'ด่านบอสข้อที่ 4/9 (1,200m)' },
+            { dist: 1500, triggered: false, title: 'ด่านบอสข้อที่ 5/9 (1,500m)' },
+            { dist: 1800, triggered: false, title: 'ด่านบอสข้อที่ 6/9 (1,800m)' },
+            { dist: 2100, triggered: false, title: 'ด่านบอสข้อที่ 7/9 (2,100m)' },
+            { dist: 2400, triggered: false, title: 'ด่านบอสข้อที่ 8/9 (2,400m)' },
+            { dist: 2700, triggered: false, title: 'ด่านบอสสุดท้าย 9/9 (2,700m)' }
+        ];
+
+        const BAD_OBSTACLES = [
+            { type: 'virus', emoji: '👾', label: 'ไวรัส', alert: 'ระวัง! ชนไวรัสโทรจัน (-1 ❤️)' },
+            { type: 'phishing', emoji: '🎣', label: 'ลิงก์ปลอม', alert: 'ระวัง! กับดักลิงก์ฟิชชิง (-1 ❤️)' },
+            { type: 'otpsteal', emoji: '📲', label: 'หลอกขอOTP', alert: 'ระวัง! มิจฉาชีพหลอกขอรหัส OTP (-1 ❤️)' },
+            { type: 'publicwifi', emoji: '📡', label: 'Wi-Fiปลอม', alert: 'ระวัง! ดักจับข้อมูลบน Wi-Fi สาธารณะ (-1 ❤️)' },
+            { type: 'weakpass', emoji: '🔓', label: 'รหัสอ่อน', alert: 'ระวัง! รหัสผ่านคาดเดาง่าย (-1 ❤️)' },
+            { type: 'malware', emoji: '💣', label: 'มัลแวร์', alert: 'ระวัง! ไฟล์อันตรายแฝงมัลแวร์ (-1 ❤️)' }
+        ];
+
+        let gameState = 'START'; // 'START', 'PLAYING', 'PAUSED', 'BOSS', 'DETECTIVE', 'END'
+        let selectedMode = 1; // 1 = บินอวกาศ 3,000m, 2 = นักสืบแชทไซเบอร์ 8 คดี
+        let playerName = '';
+        let score = 0;
+        let distance = 0;
+        let hp = 3;
+        const maxHp = 3;
+        let hasShield = false;
+        let quizCorrectCount = 0;
+        let detectiveCaseIndex = 0;
+        let detectiveCorrectCount = 0;
+
+        // คลังสถานการณ์จำลองสำหรับโหมดที่ 2: การใช้เทคโนโลยีสารสนเทศอย่างมีมารยาท (8 คดี)
+        const detectiveCases = [
+            {
+                uiType: 'social_post',
+                phoneTime: '16:20',
+                avatar: '📖',
+                appTitle: 'CyberBook • ฟีดข่าว',
+                category: 'หมวด: มารยาทในการแสดงความคิดเห็น',
+                prompt: 'เพื่อนโพสต์รีวิวหนังสือ แต่คุณไม่ชอบเล่มนี้ จะคอมเมนต์อย่างไร?',
+                messages: [
+                    { sender: 'ใบเฟิร์น (เพื่อนร่วมห้อง)', time: '5 นาทีที่แล้ว • 🌎 สาธารณะ', text: 'เพิ่งอ่านหนังสือเล่มนี้จบ สนุกและได้ข้อคิดดีมากๆ เลย เพื่อนๆ ลองหามาอ่านดูนะ 📖✨', likes: '24 ถูกใจ • 3 ความคิดเห็น', isSuspect: false }
+                ],
+                choices: [
+                    { text: 'พิมพ์ต่อว่า "หนังสือห่วยแตกขนาดนี้ยังกล้าแนะนำอีก ไม่มีรสนิยมเลย"', correct: false },
+                    { text: 'แสดงความเห็นอย่างสุภาพ เช่น "ขอบคุณที่แนะนำนะ ส่วนตัวเราชอบแนวผจญภัยมากกว่า"', correct: true },
+                    { text: 'ชวนเพื่อนคนอื่นมากดโกรธและคอมเมนต์ล้อเลียนใต้โพสต์ของใบเฟิร์น', correct: false }
+                ],
+                explain: 'การเคารพความชอบและความคิดเห็นที่แตกต่าง โดยใช้ถ้อยคำที่สุภาพและให้เกียรติผู้อื่น คือมารยาทพื้นฐานของการสื่อสารออนไลน์'
+            },
+            {
+                uiType: 'group_chat',
+                phoneTime: '17:05',
+                avatar: '🏫',
+                appTitle: 'กลุ่มแชทห้องเรียน ป.5 (32)',
+                category: 'หมวด: การไม่กลั่นแกล้งทางไซเบอร์',
+                prompt: 'เพื่อนแอบถ่ายรูปหลุดของต้นมาล้อเลียนในแชท คุณจะทำอย่างไร?',
+                messages: [
+                    { sender: 'เพื่อน A', time: '17:04', text: '📷 [ส่งรูปภาพแอบถ่าย] ดูรูปหลุดของต้นสิ ตลกชะมัด ฮ่าๆๆๆ 😂', isSuspect: true },
+                    { sender: 'ต้น', time: '17:05', text: 'ลบเถอะ เราไม่ตลกด้วยนะ...', isSuspect: false }
+                ],
+                choices: [
+                    { text: 'พิมพ์หัวเราะตามเพื่อน A เพื่อจะได้เข้าพวก', correct: false },
+                    { text: 'ไม่ผสมโรงล้อเลียน แคปหลักฐาน เตือนให้หยุด และทักไปให้กำลังใจต้น', correct: true },
+                    { text: 'เซฟรูปนั้นไปโพสต์ต่อในโซเชียลมีเดียของตัวเอง', correct: false }
+                ],
+                explain: 'การไม่แอบถ่ายผู้อื่นโดยไม่ได้รับอนุญาต ไม่ส่งต่อภาพล้อเลียน และให้กำลังใจผู้ถูกกลั่นแกล้ง ช่วยสร้างสังคมออนไลน์ที่น่าอยู่'
+            },
+            {
+                uiType: 'social_post',
+                phoneTime: '18:30',
+                avatar: '📸',
+                appTitle: 'InstaCyber • สร้างโพสต์ใหม่',
+                category: 'หมวด: การเคารพสิทธิส่วนบุคคล',
+                prompt: 'ถ่ายรูปกลุ่มวันเกิด (มีเพื่อนหลับตาในรูป) ควรทำอย่างไรก่อนโพสต์?',
+                messages: [
+                    { sender: 'พรีวิวรูปภาพก่อนโพสต์ (กลุ่มเพื่อน 5 คน)', time: 'กำลังเตรียมอัปโหลดลงโซเชียล', text: '🖼️ ในรูปมีเพื่อน 1 คนกำลังหลับตาและทำหน้าเหวออยู่ด้านหลัง', likes: 'พร้อมแชร์ลงไทม์ไลน์', isSuspect: false }
+                ],
+                choices: [
+                    { text: 'โพสต์ลงสาธารณะทันทีโดยไม่ต้องถามใคร เพราะเป็นมือถือของเรา', correct: false },
+                    { text: 'ขออนุญาตเพื่อนในรูปก่อนโพสต์ หรือเบลอหน้า/เลือกรูปที่ทุกคนดูดีและยินยอม', correct: true },
+                    { text: 'ซูมหน้าเพื่อนที่หลับตาแล้วนำไปทำเป็นสติกเกอร์ล้อเลียน', correct: false }
+                ],
+                explain: 'ทุกคนมีสิทธิในภาพลักษณ์ของตนเอง การขออนุญาตเพื่อนก่อนนำรูปที่มีใบหน้าของเขาไปเผยแพร่เป็นมารยาทและเคารพสิทธิผู้อื่น'
+            },
+            {
+                uiType: 'social_post',
+                phoneTime: '19:15',
+                avatar: '📰',
+                appTitle: 'CyberFeed • ข่าวแชร์ต่อ',
+                category: 'หมวด: การเช็กก่อนแชร์ (Fake News)',
+                prompt: 'เห็นโพสต์ข่าวลือว่า "พรุ่งนี้ปิดเรียนทั่วประเทศ 1 เดือน" ควรทำอย่างไร?',
+                messages: [
+                    { sender: 'เพจข่าวด่วนทันใจ (ไม่มีแหล่งอ้างอิง)', time: 'แชร์ต่อ 1.2 หมื่นครั้ง • ⚠️ ยังไม่ยืนยัน', text: '🚨 ด่วนที่สุด!! แชร์วนไปให้ถึงผู้ปกครอง พรุ่งนี้หยุดเรียนทุกโรงเรียนทั่วประเทศ!!', likes: '5.4K ถูกใจ • 890 แชร์', isSuspect: true }
+                ],
+                choices: [
+                    { text: 'รีบกดแชร์เข้ากลุ่มผู้ปกครองทันทีโดยไม่ตรวจสอบ', correct: false },
+                    { text: 'ตรวจสอบข่าวจากเว็บไซต์กระทรวงศึกษาธิการหรือประกาศของโรงเรียนก่อนแชร์', correct: true },
+                    { text: 'พิมพ์ข้อความเสริมให้น่ากลัวยิ่งขึ้นแล้วส่งต่อให้เพื่อน', correct: false }
+                ],
+                explain: 'พลเมืองดิจิทัลที่มีมารยาทและความรับผิดชอบจะต้อง "เช็กก่อนแชร์" เสมอ เพื่อไม่สร้างความตื่นตระหนกหรือแพร่กระจายข่าวปลอม'
+            },
+            {
+                uiType: 'group_chat',
+                phoneTime: '19:45',
+                avatar: '📚',
+                appTitle: 'แชทกลุ่มวิชาวิทยาการคำนวณ',
+                category: 'หมวด: การใช้ภาษาสุภาพในแชท',
+                prompt: 'ต้องการถามการบ้านจากคุณครูและเพื่อนในกลุ่มแชท ควรพิมพ์อย่างไร?',
+                messages: [
+                    { sender: 'ระบบกลุ่มแชท', time: '19:45', text: 'คุณครูประจำวิชาและเพื่อนๆ อยู่ในห้องแชทนี้ร่วมกัน', isSuspect: false }
+                ],
+                choices: [
+                    { text: 'ทักทายอย่างสุภาพ แจ้งจุดประสงค์ชัดเจน และกล่าวขอบคุณเมื่อได้รับคำตอบ', correct: true },
+                    { text: 'ส่งเครื่องหมายคำถาม "??????" รัวๆ 20 ครั้งเพื่อเร่งให้รีบตอบ', correct: false },
+                    { text: 'ใช้คำหยาบคายและคำพูดประชดประชันเมื่อเพื่อนตอบช้า', correct: false }
+                ],
+                explain: 'การพิมพ์ข้อความที่สุภาพ กระชับ ชัดเจน ไม่ส่งข้อความรัวก่อกวน และกล่าวขอบคุณ แสดงถึงมารยาทที่ดีในการสื่อสาร'
+            },
+            {
+                uiType: 'group_chat',
+                phoneTime: '20:10',
+                avatar: '🎨',
+                appTitle: 'แชทกลุ่มทำสไลด์นำเสนอ',
+                category: 'หมวด: การเคารพลิขสิทธิ์และให้เครดิต',
+                prompt: 'พบรูปอินโฟกราฟิกสวยๆ บนเว็บและจะนำมาใส่รายงาน ควรทำอย่างไร?',
+                messages: [
+                    { sender: 'เพื่อนร่วมกลุ่ม', time: '20:09', text: 'รูปนี้สวยมากเลย เอามาใส่ในสไลด์เราโดยตัดชื่อคนวาดออกดีไหม จะได้ดูเหมือนเราวาดเอง', isSuspect: true }
+                ],
+                choices: [
+                    { text: 'ตัดลายน้ำเจ้าของผลงานออกแล้วใส่ชื่อกลุ่มตัวเองแทน', correct: false },
+                    { text: 'ใช้ภาพที่อนุญาตให้เผยแพร่ได้ และระบุชื่อผู้สร้างสรรค์/แหล่งที่มาใต้ภาพเสมอ', correct: true },
+                    { text: 'คัดลอกมาใช้โดยไม่ต้องอ้างอิงใดๆ เพราะอยู่ในอินเทอร์เน็ตถือเป็นของฟรี', correct: false }
+                ],
+                explain: 'การให้เครดิตชื่อผู้สร้างสรรค์และระบุแหล่งที่มาของผลงาน เป็นมารยาททางวิชาการและการเคารพลิขสิทธิ์ของผู้อื่น'
+            },
+            {
+                uiType: 'group_chat',
+                phoneTime: '20:40',
+                avatar: '🎮',
+                appTitle: 'แชททีม • CyberArena Online',
+                category: 'หมวด: น้ำใจนักกีฬาในเกมออนไลน์',
+                prompt: 'ทีมกำลังแพ้เพราะเพื่อนร่วมทีมเล่นพลาด ควรพิมพ์แชทอย่างไร?',
+                messages: [
+                    { sender: 'ประกาศในเกม', time: 'กำลังแข่งขัน', text: '⚠️ ทีมของคุณเสียคะแนนในรอบนี้ (-1 แต้ม)', isSuspect: true }
+                ],
+                choices: [
+                    { text: 'พิมพ์ด่าทอเพื่อนร่วมทีมด้วยคำหยาบคายและกดออกจากเกมทันที', correct: false },
+                    { text: 'พิมพ์ให้กำลังใจเพื่อน เช่น "ไม่เป็นไรนะ รอบหน้าเอาใหม่ สู้ๆ!"', correct: true },
+                    { text: 'เปิดไมโครโฟนตะโกนโวยวายใส่เพื่อนร่วมทีม', correct: false }
+                ],
+                explain: 'การมีน้ำใจนักกีฬา รู้แพ้ รู้ชนะ รู้อภัย และไม่ใช้คำหยาบคายเมื่อเล่นเกม ช่วยสร้างบรรยากาศที่ดีให้กับทุกคน'
+            },
+            {
+                uiType: 'group_chat',
+                phoneTime: '23:45',
+                avatar: '🌙',
+                appTitle: 'กลุ่มแชทงานกลุ่ม (ดึกแล้ว)',
+                category: 'หมวด: การเคารพเวลาพักผ่อน',
+                prompt: 'เวลา 23.45 น. นึกคำถามงานกลุ่มออก ควรปฏิบัติอย่างไรจึงจะมีมารยาท?',
+                messages: [
+                    { sender: 'แจ้งเตือนเวลา 23:45 น.', time: 'โหมดห้ามรบกวน 🌙', text: 'ดึกมากแล้ว เพื่อนๆ ในกลุ่มกำลังนอนหลับพักผ่อน', isSuspect: false }
+                ],
+                choices: [
+                    { text: 'ส่งสติกเกอร์รัวๆ 30 อันและโทรกลุ่มปลุกเพื่อนทุกคนขึ้นมาตอบ', correct: false },
+                    { text: 'พิมพ์ต่อว่าเพื่อนที่ไม่ยอมตื่นมาตอบแชทตอนเที่ยงคืน', correct: false },
+                    { text: 'จดบันทึกคำถามไว้ แล้วรอส่งข้อความด้วยถ้อยคำสุภาพในช่วงเวลาที่เหมาะสมตอนเช้า', correct: true }
+                ],
+                explain: 'การเคารพเวลาส่วนตัวและเวลาพักผ่อนของผู้อื่น ไม่ส่งข้อความหรือโทรรบกวนในยามวิกาล เป็นมารยาทสากลบนโลกออนไลน์'
+            }
+        ];
+
+        let baseSpeed = 5.5;
+        let currentSpeed = 5.5;
+        let frameCount = 0;
+        let lastTime = 0;
+        let spawnTimer = 0;
+        let invulnerableTimer = 0;
+        let screenShake = 0;
+
+        let finishBanner = {
+            spawned: false,
+            y: 0,
+            passed: false
+        };
+
+        // ยานหุ่นยนต์อวกาศอยู่ด้านล่าง บินสลับ 3 เลน (0 = ซ้าย, 1 = กลาง, 2 = ขวา)
+        const player = {
+            lane: 1,
+            targetX: 0,
+            currentX: 0,
+            y: 0,
+            radius: 26,
+            tilt: 0
+        };
+
+        let entities = [];
+        let particles = [];
+        let confetti = [];
+        let floatingTexts = [];
+        let stars = [];
+        let planets = [];
+        let sideAsteroids = [];
+
+        // ไอเทมเหรียญพลังงานสีทอง (เหมือนเหรียญทองในภาพที่ 2 และ 3) และไอเทมพิเศษ (หมวดความปลอดภัย)
+        const GOOD_ITEMS = [
+            { type: 'coin', emoji: '🪙', label: 'รหัสแกร่ง', points: 30, isCoin: true },
+            { type: 'shield', emoji: '🛡️', label: 'โล่ 2FA', points: 20, isCoin: false, bg: '#38bdf8' },
+            { type: 'otp', emoji: '🔐', label: 'รหัส OTP', points: 20, isCoin: false, bg: '#34d399' }
+        ];
+
+        function resizeCanvas() {
+            const shell = document.getElementById('gameShell');
+            canvas.width = shell.clientWidth;
+            canvas.height = shell.clientHeight;
+            player.y = canvas.height - 145;
+            player.targetX = getLaneX(player.lane);
+            if (player.currentX === 0) player.currentX = player.targetX;
+            initSpaceBackground();
+        }
+
+        function getLaneX(laneIndex) {
+            const sidePadding = canvas.width * 0.21;
+            const usableWidth = canvas.width - (sidePadding * 2);
+            const laneSpacing = usableWidth / 2;
+            return sidePadding + (laneIndex * laneSpacing);
+        }
+
+        function initSpaceBackground() {
+            stars = [];
+            for (let i = 0; i < 45; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2.5 + 1,
+                    speed: Math.random() * 1.4 + 0.4,
+                    alpha: Math.random()
+                });
+            }
+
+            // ดาวเคราะห์สีน้ำเงินม่วงขนาดใหญ่ด้านซ้าย (เหมือนดาวเคราะห์ในภาพที่ 1 และ 2)
+            planets = [
+                {
+                    x: canvas.width * 0.16,
+                    y: canvas.height * 0.34,
+                    r: Math.min(78, canvas.width * 0.19),
+                    speed: 0.25,
+                    color1: '#3b82f6',
+                    color2: '#1d4ed8',
+                    moonOffset: 0
+                }
+            ];
+
+            // โขดหินอุกกาบาตตามขอบซ้าย-ขวาของห้วงอวกาศ (เหมือนภาพที่ 2 และ 3)
+            sideAsteroids = [];
+            for (let i = 0; i < 10; i++) {
+                const isLeft = i % 2 === 0;
+                sideAsteroids.push({
+                    x: isLeft ? Math.random() * 26 : canvas.width - Math.random() * 26,
+                    y: (canvas.height / 9) * i,
+                    size: Math.random() * 16 + 12,
+                    speed: 1.5,
+                    rot: Math.random() * Math.PI
+                });
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        /**
+         * ============================================================================
+         * 4. การควบคุมยานอวกาศ (ปุ่ม < / > , ลูกศรซ้าย-ขวา , A/D , ปัดหน้าจอ หรือแตะเลน)
+         * ============================================================================
+         */
+        function moveLane(dir) {
+            if (gameState !== 'PLAYING') return;
+            const nextLane = player.lane + dir;
+            if (nextLane >= 0 && nextLane <= 2) {
+                player.lane = nextLane;
+                player.targetX = getLaneX(player.lane);
+                player.tilt = dir * 0.26;
+                playSound('move');
+                createParticles(player.currentX, player.y + 20, '#38bdf8', 7);
+            }
+        }
+
+        function setLaneDirect(targetLane) {
+            if (gameState !== 'PLAYING') return;
+            if (targetLane >= 0 && targetLane <= 2 && targetLane !== player.lane) {
+                const dir = targetLane > player.lane ? 1 : -1;
+                player.lane = targetLane;
+                player.targetX = getLaneX(player.lane);
+                player.tilt = dir * 0.26;
+                playSound('move');
+                createParticles(player.currentX, player.y + 20, '#38bdf8', 7);
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (gameState !== 'PLAYING') return;
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                e.preventDefault();
+                moveLane(-1);
+            } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                e.preventDefault();
+                moveLane(1);
+            }
+        });
+
+        document.getElementById('btnLeft').addEventListener('click', () => moveLane(-1));
+        document.getElementById('btnRight').addEventListener('click', () => moveLane(1));
+
+        let touchStartX = 0;
+        canvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', (e) => {
+            if (gameState !== 'PLAYING') return;
+            if (e.changedTouches.length > 0) {
+                const touchEndX = e.changedTouches[0].clientX;
+                const diffX = touchEndX - touchStartX;
+                if (Math.abs(diffX) > 25) {
+                    if (diffX < 0) moveLane(-1);
+                    else moveLane(1);
+                } else {
+                    const rect = canvas.getBoundingClientRect();
+                    selectNearestLaneByX(touchEndX - rect.left);
+                }
+            }
+        }, { passive: true });
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (gameState !== 'PLAYING') return;
+            const rect = canvas.getBoundingClientRect();
+            selectNearestLaneByX(e.clientX - rect.left);
+        });
+
+        function selectNearestLaneByX(clickX) {
+            let closest = 0;
+            let minDiff = Infinity;
+            for (let l = 0; l < 3; l++) {
+                const diff = Math.abs(clickX - getLaneX(l));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = l;
+                }
+            }
+            setLaneDirect(closest);
+        }
+
+        /**
+         * ============================================================================
+         * 5. การอัปเดต HUD & กล่องข้อความ Hologram Toast
+         * ============================================================================
+         */
+        let holoTimeout = null;
+        function showHoloToast(text, icon = '🤖') {
+            const box = document.getElementById('holoToast');
+            document.getElementById('holoToastIcon').textContent = icon;
+            document.getElementById('holoToastText').textContent = text;
+
+            box.classList.remove('opacity-0', 'translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(holoTimeout);
+            holoTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-2');
+            }, 2000);
+        }
+
+        function updateHUD() {
+            let hearts = '';
+            for (let i = 0; i < maxHp; i++) {
+                hearts += i < hp ? '❤️' : '🖤';
+            }
+            document.getElementById('hpDisplay').textContent = hearts;
+
+            const shieldBadge = document.getElementById('shieldBadge');
+            if (hasShield) {
+                shieldBadge.classList.remove('hidden');
+                shieldBadge.classList.add('flex');
+            } else {
+                shieldBadge.classList.add('hidden');
+                shieldBadge.classList.remove('flex');
+            }
+
+            document.getElementById('scoreDisplay').textContent = score;
+
+            const clampedDist = Math.min(GOAL_DISTANCE, Math.floor(distance));
+            const pct = Math.min(100, (clampedDist / GOAL_DISTANCE) * 100);
+            document.getElementById('distanceText').textContent = clampedDist;
+            document.getElementById('progressFill').style.width = pct + '%';
+        }
+
+        function startGame() {
+            const inputEl = document.getElementById('playerNameInput');
+            const nameVal = inputEl.value.trim();
+            const errEl = document.getElementById('nameErrorMsg');
+
+            if (!nameVal) {
+                errEl.classList.remove('hidden');
+                inputEl.focus();
+                return;
+            }
+            errEl.classList.add('hidden');
+            playerName = nameVal;
+
+            initAudio();
+            playSound('collect');
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('endModal').classList.add('hidden');
+            document.getElementById('pauseModal').classList.add('hidden');
+
+            if (selectedMode === 1) {
+                document.getElementById('detectiveScreen').classList.add('hidden');
+                document.getElementById('hudBar').classList.remove('hidden');
+                document.getElementById('bottomControls').classList.remove('hidden');
+
+                resetGameVariables();
+                gameState = 'PLAYING';
+                lastTime = performance.now();
+                requestAnimationFrame(gameLoop);
+            } else {
+                document.getElementById('hudBar').classList.add('hidden');
+                document.getElementById('bottomControls').classList.add('hidden');
+                startDetectiveMode();
+            }
+        }
+
+        function resetAndPlayAgain() {
+            playSound('collect');
+            document.getElementById('endModal').classList.add('hidden');
+            document.getElementById('pauseModal').classList.add('hidden');
+            if (selectedMode === 1) {
+                document.getElementById('detectiveScreen').classList.add('hidden');
+                document.getElementById('hudBar').classList.remove('hidden');
+                document.getElementById('bottomControls').classList.remove('hidden');
+                resetGameVariables();
+                gameState = 'PLAYING';
+                lastTime = performance.now();
+                requestAnimationFrame(gameLoop);
+            } else {
+                startDetectiveMode();
+            }
+        }
+
+        function returnToHome() {
+            document.getElementById('endModal').classList.add('hidden');
+            document.getElementById('pauseModal').classList.add('hidden');
+            document.getElementById('hudBar').classList.add('hidden');
+            document.getElementById('bottomControls').classList.add('hidden');
+            document.getElementById('detectiveScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            gameState = 'START';
+        }
+
+        /**
+         * ============================================================================
+         * ฟังก์ชันควบคุมโหมดที่ 2: นักสืบแชทไซเบอร์ (Cyber Chat Detective)
+         * ============================================================================
+         */
+        function startDetectiveMode() {
+            gameState = 'DETECTIVE';
+            score = 0;
+            hp = 3;
+            detectiveCaseIndex = 0;
+            detectiveCorrectCount = 0;
+            document.getElementById('detectiveScreen').classList.remove('hidden');
+            renderDetectiveCase();
+        }
+
+        function updateDetectiveHUD() {
+            let hearts = '';
+            for (let i = 0; i < maxHp; i++) {
+                hearts += i < hp ? '❤️' : '🖤';
+            }
+            document.getElementById('detectiveHpDisplay').textContent = hearts;
+            document.getElementById('detectiveScoreDisplay').textContent = score;
+            document.getElementById('caseStepText').textContent = detectiveCaseIndex + 1;
+            const pct = ((detectiveCaseIndex + 1) / detectiveCases.length) * 100;
+            document.getElementById('detectiveProgressFill').style.width = pct + '%';
+        }
+
+        function renderDetectiveCase() {
+            updateDetectiveHUD();
+            const c = detectiveCases[detectiveCaseIndex];
+
+            document.getElementById('phoneClockText').textContent = c.phoneTime || '09:41';
+            document.getElementById('caseAvatar').textContent = c.avatar;
+            document.getElementById('caseSenderName').textContent = c.appTitle;
+            document.getElementById('caseCategoryTag').textContent = c.category;
+            document.getElementById('casePromptText').textContent = c.prompt;
+
+            const msgBody = document.getElementById('caseMessageBody');
+            msgBody.innerHTML = '';
+
+            if (c.uiType === 'social_post') {
+                // แสดงผลรูปแบบการ์ดโพสต์โซเชียลมีเดีย (เหมือนกำลังไถฟีดเฟซบุ๊ก/ไอจี)
+                c.messages.forEach(m => {
+                    const postCard = document.createElement('div');
+                    postCard.className = 'bg-white border border-slate-200 rounded-2xl p-2.5 shadow-sm space-y-1.5';
+                    postCard.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full ${m.isSuspect ? 'bg-rose-100 text-rose-600' : 'bg-sky-100 text-sky-700'} flex items-center justify-center font-extrabold text-xs">
+                                    ${c.avatar}
+                                </div>
+                                <div>
+                                    <div class="text-[11px] font-extrabold text-slate-900 leading-tight">${m.sender}</div>
+                                    <div class="text-[9px] text-slate-500">${m.time || 'เมื่อสักครู่'}</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 text-xs">•••</span>
+                        </div>
+                        <div class="text-slate-800 font-medium text-xs leading-snug bg-slate-50 p-2 rounded-xl border border-slate-100">
+                            ${m.text}
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1 border-t border-slate-100">
+                            <span>👍 ❤️ ${m.likes || '12 ถูกใจ'}</span>
+                            <div class="flex gap-2.5 font-bold text-slate-600">
+                                <span>👍 ถูกใจ</span>
+                                <span>💬 เมนต์</span>
+                                <span>↗️ แชร์</span>
+                            </div>
+                        </div>
+                    `;
+                    msgBody.appendChild(postCard);
+                });
+            } else {
+                // แสดงผลรูปแบบบับเบิลแชทในแอปสนทนา (เหมือนกำลังเล่นไลน์/แชทกลุ่ม)
+                c.messages.forEach(m => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-start gap-2';
+                    row.innerHTML = `
+                        <div class="w-7 h-7 rounded-full ${m.isSuspect ? 'bg-rose-500 text-white' : 'bg-indigo-500 text-white'} flex items-center justify-center text-[11px] font-extrabold shrink-0 mt-0.5 shadow-sm">
+                            ${m.sender.charAt(0)}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-baseline gap-1.5 mb-0.5">
+                                <span class="text-[10px] font-extrabold ${m.isSuspect ? 'text-rose-600' : 'text-indigo-900'}">${m.sender}</span>
+                                <span class="text-[9px] text-slate-400">${m.time || ''}</span>
+                            </div>
+                            <div class="${m.isSuspect ? 'bg-rose-50 border-rose-200 text-rose-950' : 'bg-white border-slate-200 text-slate-900'} border rounded-2xl rounded-tl-sm px-3 py-2 shadow-sm text-xs font-medium leading-snug">
+                                ${m.text}
+                            </div>
+                        </div>
+                    `;
+                    msgBody.appendChild(row);
+                });
+            }
+
+            const choicesBox = document.getElementById('caseChoicesContainer');
+            choicesBox.innerHTML = '';
+            const feedbackBox = document.getElementById('caseFeedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            const letters = ['1', '2', '3'];
+            c.choices.forEach((ch, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-glossy-white w-full text-left p-2 rounded-xl text-indigo-950 font-bold text-xs flex items-start gap-2 cursor-pointer';
+                btn.innerHTML = `
+                    <span class="w-5 h-5 rounded-full bg-sky-500 text-white font-extrabold flex items-center justify-center shrink-0 text-[10px] mt-0.5">${letters[idx]}</span>
+                    <span class="leading-snug">${ch.text}</span>
+                `;
+                btn.onclick = () => handleDetectiveChoice(idx, btn);
+                choicesBox.appendChild(btn);
+            });
+        }
+
+        function handleDetectiveChoice(choiceIdx, clickedBtn) {
+            const c = detectiveCases[detectiveCaseIndex];
+            const buttons = document.getElementById('caseChoicesContainer').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = c.choices[choiceIdx].correct;
+            const feedbackBox = document.getElementById('caseFeedbackBox');
+            const feedbackTitle = document.getElementById('caseFeedbackTitle');
+            const feedbackExplain = document.getElementById('caseFeedbackExplain');
+            const nextBtn = document.getElementById('nextCaseBtn');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-100', 'border-emerald-400', 'bg-rose-100', 'border-rose-400');
+
+            c.choices.forEach((ch, i) => {
+                if (ch.correct) buttons[i].style.background = '#a7f3d0';
+            });
+
+            if (isCorrect) {
+                playSound('collect');
+                score += 125;
+                detectiveCorrectCount++;
+                feedbackBox.classList.add('bg-emerald-100', 'border-emerald-400');
+                feedbackTitle.textContent = '✅ ตัดสินใจได้ถูกต้อง! (+125 แต้ม)';
+                feedbackTitle.className = 'font-cartoon font-extrabold text-xs sm:text-sm mb-1 text-emerald-900';
+            } else {
+                playSound('hit');
+                clickedBtn.style.background = '#fecdd3';
+                hp = Math.max(0, hp - 1);
+                feedbackBox.classList.add('bg-rose-100', 'border-rose-400');
+                feedbackTitle.textContent = '⚠️ เสี่ยงเกิดอันตราย! เสียพลัง (-1 ❤️)';
+                feedbackTitle.className = 'font-cartoon font-extrabold text-xs sm:text-sm mb-1 text-rose-900';
+            }
+
+            feedbackExplain.innerHTML = '<b>💡 บทเรียนนักสืบ:</b> ' + c.explain;
+            updateDetectiveHUD();
+
+            if (hp <= 0) {
+                nextBtn.textContent = '📊 ดูสรุปผลการสืบสวน';
+            } else if (detectiveCaseIndex >= detectiveCases.length - 1) {
+                nextBtn.textContent = '🏆 รับเกียรติบัตรนักสืบไซเบอร์';
+            } else {
+                nextBtn.textContent = '🔍 ลุยคดีถัดไป';
+            }
+        }
+
+        function nextDetectiveCase() {
+            if (hp <= 0) {
+                document.getElementById('detectiveScreen').classList.add('hidden');
+                triggerEndScreen(false);
+                return;
+            }
+            if (detectiveCaseIndex < detectiveCases.length - 1) {
+                detectiveCaseIndex++;
+                playSound('move');
+                renderDetectiveCase();
+            } else {
+                document.getElementById('detectiveScreen').classList.add('hidden');
+                triggerEndScreen(true);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * ฟังก์ชันรีเซ็ตค่าเริ่มต้น พักเกม และด่านบอสโหมดที่ 1
+         * ============================================================================
+         */
+        function resetGameVariables() {
+            score = 0;
+            distance = 0;
+            hp = 3;
+            hasShield = false;
+            quizCorrectCount = 0;
+            currentSpeed = baseSpeed;
+            frameCount = 0;
+            spawnTimer = 0;
+            invulnerableTimer = 0;
+            screenShake = 0;
+            entities = [];
+            particles = [];
+            confetti = [];
+            floatingTexts = [];
+            availableQuizIndices = [];
+            finishBanner = { spawned: false, y: 0, passed: false };
+
+            CHECKPOINTS.forEach(cp => cp.triggered = false);
+
+            player.lane = 1;
+            player.targetX = getLaneX(1);
+            player.currentX = player.targetX;
+            player.tilt = 0;
+
+            updateHUD();
+        }
+
+        function togglePause() {
+            if (gameState === 'PLAYING') {
+                gameState = 'PAUSED';
+                document.getElementById('pauseModal').classList.remove('hidden');
+            } else if (gameState === 'PAUSED') {
+                document.getElementById('pauseModal').classList.add('hidden');
+                gameState = 'PLAYING';
+                lastTime = performance.now();
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        function triggerBossCheckpoint(cp) {
+            cp.triggered = true;
+            gameState = 'BOSS';
+            playSound('bossAlert');
+
+            const quiz = getNextQuiz();
+            document.getElementById('bossCheckpointBadge').textContent = '👾 ' + cp.title;
+            document.getElementById('bossQuestionText').textContent = quiz.question;
+
+            const optionsBox = document.getElementById('bossOptionsContainer');
+            optionsBox.innerHTML = '';
+
+            const feedbackBox = document.getElementById('bossFeedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            quiz.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-glossy-white w-full text-left p-2.5 rounded-xl text-indigo-950 font-bold text-xs sm:text-sm flex items-start gap-2 cursor-pointer';
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-sky-100 border border-sky-300 text-sky-900 font-extrabold flex items-center justify-center shrink-0 text-xs">${letters[idx]}</span>
+                    <span class="pt-0.5 leading-snug">${optText}</span>
+                `;
+                btn.onclick = () => handleBossAnswer(idx, quiz, btn);
+                optionsBox.appendChild(btn);
+            });
+
+            document.getElementById('bossModal').classList.remove('hidden');
+        }
+
+        function handleBossAnswer(selectedIdx, quiz, clickedBtn) {
+            const buttons = document.getElementById('bossOptionsContainer').querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedIdx === quiz.correctIndex;
+            const feedbackBox = document.getElementById('bossFeedbackBox');
+            const feedbackTitle = document.getElementById('bossFeedbackTitle');
+            const feedbackReason = document.getElementById('bossFeedbackReason');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-100', 'border-emerald-400', 'bg-rose-100', 'border-rose-400');
+
+            quiz.options.forEach((_, idx) => {
+                if (idx === quiz.correctIndex) {
+                    buttons[idx].style.background = '#a7f3d0';
+                }
+            });
+
+            if (isCorrect) {
+                playSound('collect');
+                score += 100;
+                quizCorrectCount++;
+                feedbackBox.classList.add('bg-emerald-100', 'border-emerald-400');
+                feedbackTitle.textContent = '✅ ถูกต้อง! ปราบไวรัสสำเร็จ (+100 แต้ม)';
+                feedbackTitle.className = 'font-cartoon font-extrabold text-sm mb-1 text-emerald-900';
+            } else {
+                playSound('hit');
+                clickedBtn.style.background = '#fecdd3';
+                hp = Math.max(1, hp - 1);
+                feedbackBox.classList.add('bg-rose-100', 'border-rose-400');
+                feedbackTitle.textContent = '❌ ยังไม่ถูกนะ! โดนไวรัสโจมตี (-1 ❤️)';
+                feedbackTitle.className = 'font-cartoon font-extrabold text-sm mb-1 text-rose-900';
+            }
+
+            feedbackReason.innerHTML = '<b>💡 เฉลย:</b> ' + quiz.reason;
+            updateHUD();
+        }
+
+        function resumeAfterBoss() {
+            document.getElementById('bossModal').classList.add('hidden');
+            entities = [];
+            invulnerableTimer = 1.2;
+            gameState = 'PLAYING';
+            lastTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function spawnEntity() {
+            if (finishBanner.spawned) return;
+
+            const lane = Math.floor(Math.random() * 3);
+            const x = getLaneX(lane);
+            const isGood = Math.random() < 0.48;
+
+            if (isGood) {
+                const rand = Math.random();
+                let item = GOOD_ITEMS[0]; // เหรียญรหัสแกร่ง
+                if (rand > 0.72 && rand <= 0.88) item = GOOD_ITEMS[1]; // โล่ 2FA
+                else if (rand > 0.88) item = GOOD_ITEMS[2]; // คำชมสุภาพ
+
+                entities.push({
+                    kind: 'good',
+                    type: item.type,
+                    emoji: item.emoji,
+                    label: item.label,
+                    points: item.points,
+                    isCoin: item.isCoin,
+                    bg: item.bg || '#f59e0b',
+                    x: x,
+                    y: -45,
+                    radius: 22,
+                    pulse: Math.random() * Math.PI
+                });
+            } else {
+                const obs = BAD_OBSTACLES[Math.floor(Math.random() * BAD_OBSTACLES.length)];
+                entities.push({
+                    kind: 'bad',
+                    type: obs.type,
+                    emoji: obs.emoji,
+                    label: obs.label,
+                    alert: obs.alert,
+                    x: x,
+                    y: -45,
+                    radius: 24,
+                    rot: Math.random() * Math.PI,
+                    vRot: (Math.random() - 0.5) * 0.05
+                });
+
+                // หลังระยะ 800m มีโอกาสปล่อยอุกกาบาตคู่ 2 เลนเพื่อเพิ่มความท้าทาย
+                if (distance > 800 && Math.random() < 0.35) {
+                    const secondLane = (lane + (Math.random() < 0.5 ? 1 : 2)) % 3;
+                    const obs2 = BAD_OBSTACLES[Math.floor(Math.random() * BAD_OBSTACLES.length)];
+                    entities.push({
+                        kind: 'bad',
+                        type: obs2.type,
+                        emoji: obs2.emoji,
+                        label: obs2.label,
+                        alert: obs2.alert,
+                        x: getLaneX(secondLane),
+                        y: -45,
+                        radius: 24,
+                        rot: Math.random() * Math.PI,
+                        vRot: (Math.random() - 0.5) * 0.05
+                    });
+                }
+            }
+        }
+
+        function createParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.5) * 6,
+                    size: Math.random() * 4 + 2,
+                    color: color,
+                    life: 1.0,
+                    decay: Math.random() * 0.04 + 0.025
+                });
+            }
+        }
+
+        function triggerEndScreen(isVictory) {
+            gameState = 'END';
+            document.getElementById('hudBar').classList.add('hidden');
+            document.getElementById('bottomControls').classList.add('hidden');
+            document.getElementById('detectiveScreen').classList.add('hidden');
+
+            const statusChip = document.getElementById('endStatusChip');
+            const mainTitle = document.getElementById('endMainTitle');
+            const starBox = document.getElementById('starRatingBox');
+            const visorText = document.getElementById('visorStatusText');
+            const takeawayBox = document.getElementById('endTakeawayBox');
+
+            const isMode2 = selectedMode === 2;
+
+            if (isMode2) {
+                takeawayBox.innerHTML = `
+                    <div class="font-extrabold text-indigo-900">📌 สรุปหัวใจสำคัญ (การใช้ IT อย่างมีมารยาท):</div>
+                    <div>1. สื่อสารด้วยถ้อยคำสุภาพ เคารพความเห็นต่าง และไม่กลั่นแกล้งผู้อื่น</div>
+                    <div>2. <b>เช็กก่อนแชร์</b> ให้เครดิตผลงาน และเคารพเวลาส่วนตัวของผู้อื่น</div>
+                `;
+            } else {
+                takeawayBox.innerHTML = `
+                    <div class="font-extrabold text-indigo-900">📌 สรุปหัวใจสำคัญ (การใช้ IT อย่างปลอดภัย):</div>
+                    <div>1. ตั้งรหัสผ่านให้คาดเดายาก เปิด <b>2FA</b> และไม่บอกรหัส OTP แก่ผู้อื่น</div>
+                    <div>2. ไม่กดลิงก์แปลกปลอม ไม่เผยข้อมูลส่วนตัว และ Log out หลังใช้เครื่องสาธารณะ</div>
+                `;
+            }
+
+            if (isVictory) {
+                playSound('victory');
+                statusChip.className = 'px-3 py-1 rounded-full bg-emerald-400 text-indigo-950 font-extrabold text-xs';
+                statusChip.textContent = isMode2 ? '🤝 NETIQUETTE MASTER!' : '🛡️ CYBER SAFE COMPLETE!';
+                mainTitle.textContent = isMode2
+                    ? 'ยอดเยี่ยม! ผ่านภารกิจการใช้ IT อย่างมีมารยาทครบ 8 คดี!'
+                    : 'เย้! ผ่านภารกิจการใช้ IT อย่างปลอดภัย 3,000m!';
+                visorText.textContent = 'WIN!';
+                visorText.setAttribute('fill', '#34d399');
+
+                const checkCount = isMode2 ? detectiveCorrectCount : quizCorrectCount;
+                const highThreshold = isMode2 ? 7 : 8;
+                const midThreshold = isMode2 ? 4 : 5;
+
+                if (hp === 3 && checkCount >= highThreshold) starBox.textContent = '⭐⭐⭐';
+                else if (hp >= 2 || checkCount >= midThreshold) starBox.textContent = '⭐⭐☆';
+                else starBox.textContent = '⭐☆☆';
+            } else {
+                statusChip.className = 'px-3 py-1 rounded-full bg-rose-500 text-white font-extrabold text-xs';
+                statusChip.textContent = '⚠️ ENERGY LOW';
+                mainTitle.textContent = isMode2
+                    ? 'พลังนักสืบหมดก่อนปิดคดี! ลองทบทวนใหม่นะ'
+                    : 'พลังยานหมดก่อนถึงเส้นชัย! ลองใหม่นะ';
+                visorText.textContent = 'LOW';
+                visorText.setAttribute('fill', '#f43f5e');
+                starBox.textContent = '☆☆☆';
+            }
+
+            let badgeTitle = '';
+            let badgeIcon = '';
+            if (isMode2) {
+                if (isVictory && detectiveCorrectCount >= 7) {
+                    badgeTitle = 'พลเมืองดิจิทัลผู้มีมารยาทดีเยี่ยม';
+                    badgeIcon = '🤝';
+                } else if (isVictory || detectiveCorrectCount >= 4) {
+                    badgeTitle = 'ผู้พิทักษ์มารยาทออนไลน์';
+                    badgeIcon = '💖';
+                } else {
+                    badgeTitle = 'นักสืบมารยาทไซเบอร์ฝึกหัด';
+                    badgeIcon = '🔍';
+                }
+            } else {
+                if (isVictory && quizCorrectCount >= 8) {
+                    badgeTitle = 'สุดยอดผู้พิทักษ์ความปลอดภัยไซเบอร์';
+                    badgeIcon = '👑';
+                } else if (isVictory || quizCorrectCount >= 5) {
+                    badgeTitle = 'ผู้เชี่ยวชาญความปลอดภัยออนไลน์';
+                    badgeIcon = '🛡️';
+                } else {
+                    badgeTitle = 'นักบินความปลอดภัยไซเบอร์ฝึกหัด';
+                    badgeIcon = '🚀';
+                }
+            }
+
+            document.getElementById('topEndScore').textContent = score;
+            document.getElementById('summaryPlayerName').textContent = playerName;
+            document.getElementById('badgeIcon').textContent = badgeIcon;
+            document.getElementById('badgeTitle').textContent = badgeTitle;
+
+            if (isMode2) {
+                document.getElementById('finalDistanceDisplay').textContent = 'ชม.2 มารยาท';
+                document.getElementById('finalScoreDisplay').textContent = score;
+                document.getElementById('finalQuizDisplay').textContent = detectiveCorrectCount + '/8 คดี';
+            } else {
+                document.getElementById('finalDistanceDisplay').textContent = 'ชม.1 ปลอดภัย';
+                document.getElementById('finalScoreDisplay').textContent = score;
+                document.getElementById('finalQuizDisplay').textContent = quizCorrectCount + '/9 ข้อ';
+            }
+
+            document.getElementById('endModal').classList.remove('hidden');
+        }
+
+        function spawnConfettiBurst(x, y) {
+            const colors = ['#38bdf8', '#fde047', '#34d399', '#f472b6', '#c084fc'];
+            for (let i = 0; i < 60; i++) {
+                confetti.push({
+                    x: x + (Math.random() - 0.5) * 140,
+                    y: y + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 7,
+                    vy: (Math.random() - 0.8) * 7,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2
+                });
+            }
+        }
+
+        function addFloatingText(x, y, text, color) {
+            floatingTexts.push({ x, y, text, color, life: 1.0 });
+        }
+
+        function updateGame(dt) {
+            frameCount++;
+
+            if (invulnerableTimer > 0) invulnerableTimer -= dt;
+            if (screenShake > 0) screenShake = Math.max(0, screenShake - dt * 25);
+
+            // เคลื่อนยานอวกาศซ้าย-ขวาอย่างนุ่มนวลพร้อมเอียงตัวเล็กน้อย
+            player.targetX = getLaneX(player.lane);
+            player.currentX += (player.targetX - player.currentX) * 0.24;
+            player.tilt *= 0.85;
+            // อัปเดตระยะทางสู่เส้นชัย 3,000m (ความเร็วไต่ระดับตามระยะทาง)
+            if (distance < GOAL_DISTANCE) {
+                const distSpeedFactor = currentSpeed + (distance / GOAL_DISTANCE) * 1.4;
+                distance += (distSpeedFactor * dt * 6.5);
+                if (distance >= GOAL_DISTANCE) distance = GOAL_DISTANCE;
+                updateHUD();
+            }
+
+            // ตรวจสอบจุดตรวจ Boss ทั้ง 9 จุด
+            for (let cp of CHECKPOINTS) {
+                if (!cp.triggered && distance >= cp.dist) {
+                    triggerBossCheckpoint(cp);
+                    return;
+                }
+            }
+
+            // ปล่อยประตูเส้นชัย (Finish Gate) เมื่อถึง 2,970m
+            if (distance >= 2970 && !finishBanner.spawned) {
+                finishBanner.spawned = true;
+                finishBanner.y = -70;
+                entities = [];
+            }
+
+            if (finishBanner.spawned) {
+                finishBanner.y += currentSpeed;
+                if (!finishBanner.passed && finishBanner.y >= player.y - 15) {
+                    finishBanner.passed = true;
+                    distance = GOAL_DISTANCE;
+                    score += 150;
+                    updateHUD();
+                    spawnConfettiBurst(player.currentX, player.y - 30);
+                    addFloatingText(player.currentX, player.y - 45, '🏁 เข้าเส้นชัย! +150', '#fde047');
+                    setTimeout(() => triggerEndScreen(true), 900);
+                }
+            }
+
+            // สร้างเหรียญและอุกกาบาต
+            spawnTimer += dt;
+            const spawnInterval = Math.max(0.52, 1.05 - (distance / GOAL_DISTANCE) * 0.4);
+            if (spawnTimer >= spawnInterval) {
+                spawnTimer = 0;
+                spawnEntity();
+            }
+
+            // ตรวจจับการชน (Collision Detection)
+            for (let i = entities.length - 1; i >= 0; i--) {
+                const ent = entities[i];
+                ent.y += currentSpeed;
+                if (ent.pulse !== undefined) ent.pulse += 0.1;
+
+                const dist = Math.hypot(ent.x - player.currentX, ent.y - player.y);
+                if (dist < ent.radius + player.radius) {
+                    if (ent.kind === 'good') {
+                        score += ent.points;
+                        if (ent.type === 'shield') {
+                            hasShield = true;
+                            playSound('shield');
+                            showHoloToast('เปิดใช้งานเกราะยืนยันตัวตน 2FA! กันชนได้ 1 ครั้ง (+20)', '🛡️');
+                            addFloatingText(ent.x, ent.y - 20, '+เกราะ 2FA', '#38bdf8');
+                            createParticles(ent.x, ent.y, '#38bdf8', 15);
+                        } else if (ent.type === 'otp') {
+                            playSound('collect');
+                            if (hp < maxHp) {
+                                hp++;
+                                showHoloToast('เก็บรักษารหัส OTP เป็นความลับ! ฟื้นฟูพลัง +1 ❤️ (+20)', '🔐');
+                                addFloatingText(ent.x, ent.y - 20, '+1 ❤️ +20', '#34d399');
+                            } else {
+                                showHoloToast('เก็บรักษารหัส OTP ปลอดภัย! (+20 แต้ม)', '🔐');
+                                addFloatingText(ent.x, ent.y - 20, '+20', '#34d399');
+                            }
+                            createParticles(ent.x, ent.y, '#34d399', 15);
+                        } else {
+                            playSound('collect');
+                            showHoloToast('ตั้งรหัสผ่านปลอดภัย! (+30 แต้ม)', '🪙');
+                            addFloatingText(ent.x, ent.y - 20, '+30', '#fde047');
+                            createParticles(ent.x, ent.y, '#fde047', 14);
+                        }
+                        updateHUD();
+                    } else {
+                        if (hasShield) {
+                            hasShield = false;
+                            invulnerableTimer = 1.0;
+                            playSound('shield');
+                            showHoloToast('เกราะ 2FA ป้องกันการโจมตีไว้ได้ทัน!', '🛡️');
+                            addFloatingText(ent.x, ent.y - 20, 'เกราะป้องกัน!', '#38bdf8');
+                            createParticles(ent.x, ent.y, '#38bdf8', 20);
+                            updateHUD();
+                        } else if (invulnerableTimer <= 0) {
+                            hp = Math.max(0, hp - 1);
+                            invulnerableTimer = 1.3;
+                            screenShake = 12;
+                            playSound('hit');
+                            showHoloToast(ent.alert, '⚠️');
+                            addFloatingText(ent.x, ent.y - 20, '-1 ❤️', '#fb7185');
+                            createParticles(ent.x, ent.y, '#fb7185', 20);
+                            updateHUD();
+
+                            if (hp <= 0) {
+                                triggerEndScreen(false);
+                                return;
+                            }
+                        }
+                    }
+                    entities.splice(i, 1);
+                    continue;
+                }
+
+                if (ent.y > canvas.height + 70) {
+                    entities.splice(i, 1);
+                }
+            }
+
+            // อัปเดตอนุภาคและพื้นหลังอวกาศเลื่อนลงด้านล่าง
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= p.decay;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += 0.16;
+                c.rot += c.vRot;
+                if (c.y > canvas.height + 30) confetti.splice(i, 1);
+            }
+
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.y -= 1.2;
+                ft.life -= 0.025;
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
+            }
+
+            stars.forEach(s => {
+                s.y += s.speed * (currentSpeed * 0.35);
+                if (s.y > canvas.height) {
+                    s.y = 0;
+                    s.x = Math.random() * canvas.width;
+                }
+            });
+
+            planets.forEach(pl => {
+                pl.y += pl.speed;
+                pl.moonOffset += 0.02;
+                if (pl.y - pl.r > canvas.height) {
+                    pl.y = -pl.r - 40;
+                }
+            });
+
+            sideAsteroids.forEach(ast => {
+                ast.y += ast.speed * (currentSpeed * 0.25);
+                if (ast.y - ast.size > canvas.height) {
+                    ast.y = -ast.size;
+                }
+            });
+        }
+
+        function drawGame() {
+            ctx.save();
+            if (screenShake > 0) {
+                ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+            }
+
+            // 1. พื้นหลังห้วงอวกาศสีม่วงน้ำเงินเข้ม (เหมือนภาพที่ 1-4)
+            const spaceGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            spaceGrad.addColorStop(0, '#0f062e');
+            spaceGrad.addColorStop(0.5, '#251163');
+            spaceGrad.addColorStop(1, '#14083b');
+            ctx.fillStyle = spaceGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 2. ดวงดาววิบวับในอวกาศ
+            stars.forEach(s => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${0.35 + (s.alpha * 0.65)})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 3. ดาวเคราะห์สีน้ำเงินขนาดใหญ่ด้านซ้าย (เหมือนภาพที่ 1 และ 2)
+            planets.forEach(pl => {
+                ctx.save();
+                const pGrad = ctx.createRadialGradient(pl.x - pl.r * 0.3, pl.y - pl.r * 0.3, pl.r * 0.1, pl.x, pl.y, pl.r);
+                pGrad.addColorStop(0, '#60a5fa');
+                pGrad.addColorStop(0.6, '#2563eb');
+                pGrad.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = pGrad;
+                ctx.beginPath();
+                ctx.arc(pl.x, pl.y, pl.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                // ลวดลายวงโคจรบนดาวเคราะห์
+                ctx.strokeStyle = 'rgba(147, 197, 253, 0.25)';
+                ctx.lineWidth = 5;
+                ctx.beginPath();
+                ctx.arc(pl.x, pl.y, pl.r * 0.72, -0.4, 1.4);
+                ctx.stroke();
+
+                // ดวงจันทร์บริวารเล็กๆ
+                const mx = pl.x + Math.cos(pl.moonOffset) * (pl.r * 0.6);
+                const my = pl.y + Math.sin(pl.moonOffset) * (pl.r * 0.3);
+                ctx.fillStyle = '#1e1042';
+                ctx.beginPath();
+                ctx.arc(mx, my, pl.r * 0.14, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // 4. เส้นเลนอวกาศแนวตั้ง 3 เลน (จางๆ สบายตา)
+            for (let l = 0; l < 3; l++) {
+                const lx = getLaneX(l);
+                ctx.strokeStyle = player.lane === l ? 'rgba(56, 189, 248, 0.28)' : 'rgba(167, 139, 250, 0.1)';
+                ctx.lineWidth = player.lane === l ? 3 : 1.5;
+                ctx.setLineDash([16, 18]);
+                ctx.lineDashOffset = -(frameCount * currentSpeed) % 34;
+                ctx.beginPath();
+                ctx.moveTo(lx, 0);
+                ctx.lineTo(lx, canvas.height);
+                ctx.stroke();
+            }
+            ctx.setLineDash([]);
+
+            // 5. โขดหินอุกกาบาตขอบข้างซ้าย-ขวา (เหมือนภาพที่ 2 และ 3)
+            sideAsteroids.forEach(ast => {
+                ctx.save();
+                ctx.translate(ast.x, ast.y);
+                ctx.rotate(ast.rot);
+                ctx.fillStyle = '#311b6b';
+                ctx.strokeStyle = '#6d28d9';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, ast.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 6. ประตูเส้นชัยอวกาศ (Finish Line Gate)
+            if (finishBanner.spawned) {
+                const fy = finishBanner.y;
+                ctx.save();
+                // แถบตารางหมากรุกเหลือง-ขาวพาดขวางทั้ง 3 เลน
+                const sq = 16;
+                const cols = Math.ceil(canvas.width / sq);
+                for (let r = 0; r < 2; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        ctx.fillStyle = (r + c) % 2 === 0 ? '#fde047' : '#ffffff';
+                        ctx.fillRect(c * sq, fy - 16 + r * sq, sq, sq);
+                    }
+                }
+                // ป้ายแบนเนอร์ตรงกลาง
+                ctx.fillStyle = '#0ea5e9';
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(canvas.width / 2 - 80, fy - 22, 160, 44, 18);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '800 16px Mali, Prompt, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('🏁 เส้นชัย FINISH', canvas.width / 2, fy);
+                ctx.restore();
+            }
+
+            // 7. วาดเหรียญทองคำ ไอเทม และอุกกาบาตไวรัส (เหมือนภาพที่ 2 และ 3)
+            entities.forEach(ent => {
+                ctx.save();
+                ctx.translate(ent.x, ent.y);
+
+                if (ent.kind === 'good') {
+                    const scale = 1 + Math.sin(ent.pulse) * 0.08;
+                    ctx.scale(scale, scale);
+
+                    if (ent.isCoin) {
+                        // เหรียญทองเรืองแสง Glossy Gold Coin (เหมือนเหรียญในภาพที่ 2 และ 3)
+                        const coinGrad = ctx.createLinearGradient(-18, -22, 18, 22);
+                        coinGrad.addColorStop(0, '#fef08a');
+                        coinGrad.addColorStop(0.5, '#f59e0b');
+                        coinGrad.addColorStop(1, '#b45309');
+
+                        ctx.fillStyle = coinGrad;
+                        ctx.strokeStyle = '#fef9c3';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, 20, 23, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        // วงรีด้านในเหรียญ
+                        ctx.strokeStyle = '#fde047';
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, 13, 16, 0, 0, Math.PI * 2);
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#78350f';
+                        ctx.font = '800 15px Prompt, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('🔑', 0, 1);
+                    } else {
+                        // ไอเทมโล่ 2FA / หัวใจคำชม
+                        ctx.fillStyle = ent.bg;
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.font = '24px Prompt, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(ent.emoji, 0, 1);
+                    }
+
+                    // ป้ายชื่อเล็กๆ ด้านล่างไอเทม
+                    ctx.fillStyle = 'rgba(15, 6, 46, 0.85)';
+                    ctx.beginPath();
+                    ctx.roundRect(-32, 24, 64, 16, 8);
+                    ctx.fill();
+                    ctx.fillStyle = '#fef08a';
+                    ctx.font = '700 10px Prompt, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(ent.label, 0, 32);
+                } else {
+                    // อุกกาบาตไวรัสสีม่วงเข้มมีรอยร้าวเรืองแสงสีส้ม (เหมือนอุกกาบาตในภาพที่ 3)
+                    ctx.save();
+                    ctx.rotate(ent.rot || 0);
+                    ctx.fillStyle = '#1e1b4b';
+                    ctx.strokeStyle = '#f97316';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    const sides = 7;
+                    for (let s = 0; s < sides; s++) {
+                        const ang = (s / sides) * Math.PI * 2;
+                        const rad = s % 2 === 0 ? 27 : 22;
+                        const px = Math.cos(ang) * rad;
+                        const py = Math.sin(ang) * rad;
+                        if (s === 0) ctx.moveTo(px, py);
+                        else ctx.lineTo(px, py);
+                    }
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+
+                    ctx.font = '24px Prompt, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(ent.emoji, 0, 0);
+
+                    // ป้ายเตือนสีแดง
+                    ctx.fillStyle = '#e11d48';
+                    ctx.beginPath();
+                    ctx.roundRect(-28, 25, 56, 16, 8);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 10px Prompt, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(ent.label, 0, 33);
+                }
+
+                ctx.restore();
+            });
+
+            // 8. วาดยานหุ่นยนต์อวกาศสุดน่ารัก (มุมมองจากด้านบน/หลัง เหมือนภาพที่ 2 และ 3)
+            const drawPlayer = invulnerableTimer <= 0 || Math.floor(frameCount / 4) % 2 === 0;
+            if (drawPlayer) {
+                ctx.save();
+                ctx.translate(player.currentX, player.y);
+                ctx.rotate(player.tilt);
+
+                // เปลวไฟไอพ่นสีฟ้า-ขาวจากท่อไอพ่นคู่ด้านล่าง (เหมือนภาพที่ 2 และ 3)
+                const jetLen = 24 + Math.random() * 12;
+                const jetGrad = ctx.createLinearGradient(0, 18, 0, 18 + jetLen);
+                jetGrad.addColorStop(0, '#ffffff');
+                jetGrad.addColorStop(0.4, '#38bdf8');
+                jetGrad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+                ctx.fillStyle = jetGrad;
+                ctx.beginPath();
+                ctx.moveTo(-14, 18);
+                ctx.lineTo(-9, 18 + jetLen);
+                ctx.lineTo(-4, 18);
+                ctx.moveTo(4, 18);
+                ctx.lineTo(9, 18 + jetLen);
+                ctx.lineTo(14, 18);
+                ctx.fill();
+
+                // แขน/ปีกยานอวกาศสีขาวกางออก 2 ข้าง (เหมือนภาพที่ 2 และ 3)
+                ctx.fillStyle = '#f1f5f9';
+                ctx.strokeStyle = '#bae6fd';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(-24, 6, 14, 6, -0.5, 0, Math.PI * 2);
+                ctx.ellipse(24, 6, 14, 6, 0.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // ลำตัวหุ่นยนต์สีขาว
+                ctx.beginPath();
+                ctx.roundRect(-16, -2, 32, 24, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                // แกนพลังงานสีฟ้าเรืองแสงกลางหลัง
+                ctx.fillStyle = '#22d3ee';
+                ctx.beginPath();
+                ctx.ellipse(0, 10, 9, 7, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                // หูแมวไซเบอร์สีฟ้าบนหมวกอวกาศ
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.moveTo(-16, -22);
+                ctx.lineTo(-20, -33);
+                ctx.lineTo(-8, -26);
+                ctx.closePath();
+                ctx.moveTo(16, -22);
+                ctx.lineTo(20, -33);
+                ctx.lineTo(8, -26);
+                ctx.closePath();
+                ctx.fill();
+
+                // หมวกอวกาศสีขาวกลมมน
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(-22, -28, 44, 32, 16);
+                ctx.fill();
+                ctx.stroke();
+
+                // หน้าจอ Visor สีน้ำเงินเข้ม + ดวงตาสีฟ้าเรืองแสง
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.roundRect(-17, -23, 34, 21, 10);
+                ctx.fill();
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.beginPath();
+                ctx.arc(-7, -13, 3.5, 0, Math.PI * 2);
+                ctx.arc(7, -13, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                // เกราะป้องกัน 2FA รอบตัวยาน
+                if (hasShield) {
+                    ctx.strokeStyle = '#38bdf8';
+                    ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, player.radius + 14 + Math.sin(frameCount * 0.15) * 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+
+            // 9. วาดอนุภาค กระดาษโปรย และข้อความคะแนนลอย
+            particles.forEach(p => {
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            confetti.forEach(c => {
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rot);
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+                ctx.restore();
+            });
+
+            floatingTexts.forEach(ft => {
+                ctx.globalAlpha = Math.max(0, ft.life);
+                ctx.font = '800 17px Mali, Prompt, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.strokeStyle = '#120736';
+                ctx.lineWidth = 4;
+                ctx.strokeText(ft.text, ft.x, ft.y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, ft.x, ft.y);
+            });
+            ctx.globalAlpha = 1;
+
+            ctx.restore();
+        }
+
+        function gameLoop(timestamp) {
+            if (gameState !== 'PLAYING') return;
+
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+
+            updateGame(dt);
+            if (gameState === 'PLAYING') {
+                drawGame();
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        window.onload = function () {
+            resizeCanvas();
+            drawGame();
+        };
+    </script>
+</body>
+</html>
